@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finansal Wellbeing Araçları · Banu Delen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+ --surface:#f6f8fc;--raised:#ffffff;--sunken:#eaf0f9;--ink:#0a2540;--muted:#4a5b78;--border:#d5dce9;--border-strong:#7a8aa6;
+ --brand:#17356f;--accent:#0b7a6e;--hl:#f5b335;--focus:#2556d9;
+ --navy:#0a1f44;--navy2:#14306b;--ftext:#ffffff;--fmuted:#c3cfe6;--mint:#3fd1be;
+ --display:"Plus Jakarta Sans",system-ui,sans-serif;--sans:"Figtree",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/26px var(--sans);background:var(--surface);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:var(--ftext);padding:40px 20px 44px}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:-30px;width:120px;background:var(--navy2);transform:skewX(-14deg)}
+.hero::after{content:"";position:absolute;top:0;bottom:0;right:104px;width:8px;background:var(--hl);transform:skewX(-14deg)}
+.hero .in{position:relative;z-index:1;max-width:720px;margin:0 auto;padding-right:90px}
+.kicker{font:700 13px/18px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+h1{font:800 34px/38px var(--display);letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--hl)}
+.hero p{margin-top:12px;color:var(--fmuted);max-width:46ch}
+.who{margin-top:20px;font:700 16px/20px var(--display)}
+.who span{display:block;font:500 14px/20px var(--sans);color:var(--fmuted)}
+main{max-width:720px;margin:0 auto;padding:24px 16px 40px}
+.label{font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 4px 12px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+a.tool{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);background:var(--raised);border:1px solid var(--border);
+ border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(10,37,64,.06),0 8px 24px rgba(10,37,64,.08);transition:transform .15s,border-color .15s}
+a.tool:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+a.tool:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--brand);background:var(--sunken);border-radius:999px;padding:5px 10px}
+.num{font:600 13px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tool h2{font:700 21px/27px var(--display);letter-spacing:-.02em}
+.tool p{font-size:15px;line-height:23px;color:var(--muted)}
+.go{margin-top:auto;display:inline-flex;align-self:flex-start;font:600 15px/20px var(--sans);color:var(--on,#fff);background:var(--brand);border-radius:999px;padding:10px 18px}
+.note{margin-top:24px;background:var(--sunken);border-radius:20px;padding:18px 20px;font-size:15px;line-height:23px;color:var(--ink)}
+.note b{font-family:var(--display)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a{font:600 15px/20px var(--sans);text-decoration:none;border-radius:999px;padding:10px 18px;border:2px solid var(--border-strong);color:var(--ink)}
+.links a.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.links a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+footer{max-width:720px;margin:0 auto;padding:0 20px 36px;font-size:14px;line-height:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="kicker">Finansal Wellbeing Eğitimi</div>
+  <h1>Tüm araçlar <em>tek</em> yerde</h1>
+  <p>Eğitimde kullandığımız altı interaktif araç. Telefonundan aç, kendi rakamlarınla dene.</p>
+  <div class="who">Banu Delen<span>Finansal wellbeing eğitmeni</span></div>
+</div></header>
+
+<main>
+  <div class="label">Eğitimdeki sırasıyla</div>
+  <div class="grid">
+    <a class="tool" href="finansal-wellbeing-skoru/">
+      <div class="top"><span class="chip">Başlangıç</span><span class="num">01</span></div>
+      <h2>Finansal Wellbeing Skoru</h2>
+      <p>15 kısa soru, yaklaşık 4 dakika. 0–100 arası skorunu ve ek göstergelerini gör.</p>
+      <span class="go">Testi aç</span>
+    </a>
+    <a class="tool" href="yatirimci-profili/">
+      <div class="top"><span class="chip">Bölüm 2</span><span class="num">02</span></div>
+      <h2>Yatırımcı Profili</h2>
+      <p>10 soruda hangi davranışsal yatırımcı tipine yakın olduğunu keşfet.</p>
+      <span class="go">Testi aç</span>
+    </a>
+    <a class="tool" href="bilesik-getiri-simulatoru/">
+      <div class="top"><span class="chip">Bölüm 3</span><span class="num">03</span></div>
+      <h2>Bileşik Getiri Simülatörü</h2>
+      <p>Aylık birikim, getiri ve süreyi değiştir; zamanın etkisini grafikte izle.</p>
+      <span class="go">Simülatörü aç</span>
+    </a>
+    <a class="tool" href="kredi-gercek-maliyet/">
+      <div class="top"><span class="chip">Bölüm 6</span><span class="num">04</span></div>
+      <h2>Kredi Gerçek Maliyet</h2>
+      <p>Faiz, BSMV, KKDF ve sigorta dahil, kredinin gerçek toplam maliyetini hesapla.</p>
+      <span class="go">Hesaplayıcıyı aç</span>
+    </a>
+    <a class="tool" href="butce-50-20-20-10/">
+      <div class="top"><span class="chip">Bölüm 7</span><span class="num">05</span></div>
+      <h2>Bütçe 50/20/20/10</h2>
+      <p>Net gelirini gir, ideal dağılımı gör ve gerçek harcamanla karşılaştır.</p>
+      <span class="go">Bütçe aracını aç</span>
+    </a>
+    <a class="tool" href="aksiyon-taahhudu/">
+      <div class="top"><span class="chip">Kapanış</span><span class="num">06</span></div>
+      <h2>Aksiyon Taahhüdü</h2>
+      <p>Önümüzdeki 30 gün için tek bir somut adım seç ve taahhüdünü yaz.</p>
+      <span class="go">Taahhüdünü yaz</span>
+    </a>
+  </div>
+
+  <div class="note"><b>Önerilen kullanım:</b> Finansal Wellbeing Skoru'nu eğitimin başında, sonunda ve 30 gün sonra tekrar çöz. Asıl mesele bugünkü skor değil, ölçümler arasındaki fark.</div>
+
+  <div class="links">
+    <a class="p" href="https://www.youtube.com/channel/UCylWvm0GOOY83ROo4WxjgOg" target="_blank" rel="noopener">Abone ol</a>
+    <a href="https://www.udemy.com/course/finansal-wellbeing-yatrm-butce-ve-emeklilik-kararlar/?referralCode=ED24A57FAC378B3C5CC9" target="_blank" rel="noopener">Kursu incele</a>
+  </div>
+</main>
+<footer>Araçlar eğitim ve farkındalık amaçlıdır. Yatırım tavsiyesi değildir.</footer>
+</body>
+</html>

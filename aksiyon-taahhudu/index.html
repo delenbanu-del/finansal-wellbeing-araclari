@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aksiyon Taahhüdü · Banu Delen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root{
+    --navy:#17356f; --navy-dark:#0a2540; --navy-light:#14306b; --steel:#17356f;
+    --green:#0b7a6e; --green-soft:#e3f3f0; --red:#b8420f; --amber:#f5b335;
+    --amber-soft:#fdf0d5; --teal:#17356f;
+    --bg:#f6f8fc; --soft-blue:#eaf0f9; --white:#FFFFFF; --off:#f6f8fc;
+    --line:#d5dce9; --text:#0a2540; --muted:#4a5b78; --gold:#f5b335;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--text);
+    line-height:1.55;padding:16px;min-height:100vh;}
+  .wrap{max-width:660px;margin:0 auto;}
+  .card{background:var(--white);border-radius:18px;box-shadow:0 6px 28px rgba(28,32,48,.10);overflow:hidden;}
+
+  .head{background:var(--navy);color:#fff;padding:30px 26px 26px;position:relative;}
+  .head::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;
+    background:linear-gradient(90deg,var(--red) 0%,var(--amber) 38%,var(--teal) 64%,var(--green) 100%);}
+  .kicker{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px;}
+  .head h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:25px;line-height:1.2;letter-spacing:-.3px;}
+  .head p{color:#c3cfe6;font-size:13.5px;margin-top:10px;max-width:46ch;}
+
+  .body{padding:24px 22px 26px;}
+  .intro-lead{font-size:14.5px;color:#0a2540;margin-bottom:20px;}
+
+  .step-label{display:flex;align-items:center;gap:11px;margin:4px 0 16px;}
+  .step-label .num{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:var(--navy);
+    color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;}
+  .step-label .txt{font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;
+    color:var(--navy);line-height:1.35;}
+  .step-sub{font-size:13px;color:var(--muted);margin:-8px 0 16px;line-height:1.5;}
+
+  .pick{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:9px;
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:14.5px;font-weight:600;color:#0a2540;transition:.13s;line-height:1.4;}
+  .pick small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
+  .pick:hover{border-color:var(--steel);}
+  .pick.sel{background:var(--navy);border-color:var(--navy);color:#fff;
+    box-shadow:0 3px 12px rgba(37,43,60,.25);}
+  .pick.sel small{color:#c3cfe6;}
+
+  input[type=text]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;
+    font-size:15px;font-family:inherit;background:var(--off);}
+  input[type=text]:focus{outline:none;border-color:var(--steel);background:#fff;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:7px;}
+  .field .hint{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5;}
+  .field .hint b{color:var(--navy);}
+
+  .btn{display:block;width:100%;border:none;cursor:pointer;background:var(--navy);color:#fff;
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15.5px;letter-spacing:.3px;
+    padding:16px;border-radius:12px;transition:.15s;margin-top:8px;}
+  .btn:hover{background:var(--navy-dark);}
+  .btn:active{transform:translateY(1px);}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);margin-top:11px;}
+
+  .one-note{background:var(--soft-blue);border-left:4px solid var(--gold);border-radius:10px;
+    padding:13px 15px;font-size:12.5px;color:#0a2540;line-height:1.55;margin-bottom:22px;}
+  .one-note b{color:var(--navy);}
+
+  /* Sözleşme */
+  .contract{background:var(--navy);color:#fff;border-radius:16px;padding:26px 22px;margin-bottom:18px;
+    position:relative;overflow:hidden;}
+  .contract::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;
+    background:linear-gradient(90deg,var(--red) 0%,var(--amber) 38%,var(--teal) 64%,var(--green) 100%);}
+  .contract .lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin-bottom:14px;}
+  .contract .txt{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;line-height:1.45;}
+  .contract .date{font-size:12.5px;color:#7a8aa6;margin-top:18px;padding-top:14px;border-top:1px solid #0a2540;}
+  .contract .date b{color:#fff;}
+
+  .warn{background:var(--amber-soft);border-radius:11px;padding:15px;font-size:13px;
+    color:#0a2540;line-height:1.55;margin-bottom:8px;}
+  .warn b{color:#0a2540;}
+
+  .check-box{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;}
+  .check-head{background:var(--off);padding:12px 15px;font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;font-size:12.5px;color:var(--navy);border-bottom:1px solid var(--line);}
+  .check-row{display:flex;gap:11px;padding:11px 15px;border-bottom:1px solid var(--line);
+    font-size:13.5px;color:#0a2540;}
+  .check-row:last-child{border-bottom:none;}
+  .check-row .bx{color:var(--muted);}
+
+  .disclaimer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:22px;
+    padding-top:16px;border-top:1px solid var(--line);line-height:1.5;}
+  .hide{display:none;}
+  @media(max-width:380px){.head h1{font-size:22px;}.contract .txt{font-size:17.5px;}}
+
+:root{
+ --ds-surface:#f6f8fc;--ds-raised:#ffffff;--ds-sunken:#eaf0f9;--ds-ink:#0a2540;--ds-muted:#4a5b78;
+ --ds-border:#d5dce9;--ds-border-strong:#7a8aa6;--ds-brand:#17356f;--ds-accent:#0b7a6e;--ds-hl:#f5b335;
+ --ds-loss:#b8420f;--ds-focus:#2556d9;--ds-navy:#0a1f44;--ds-navy2:#14306b;--ds-ftext:#ffffff;
+ --ds-fmuted:#c3cfe6;--ds-mint:#3fd1be;--ds-coral:#ff9a62;
+ --font-display:"Plus Jakarta Sans",system-ui,sans-serif;--font-sans:"Figtree",system-ui,sans-serif;
+ --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+
+.ds-bar{position:relative;overflow:hidden;background:var(--ds-navy);color:var(--ds-ftext);
+ display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:-16px -16px 16px;
+ font-family:var(--font-sans)}
+.ds-bar::before{content:"";position:absolute;top:0;bottom:0;right:64px;width:64px;background:var(--ds-navy2);transform:skewX(-14deg)}
+.ds-bar::after{content:"";position:absolute;top:0;bottom:0;right:140px;width:6px;background:var(--ds-hl);transform:skewX(-14deg)}
+.ds-bar .nm{position:relative;z-index:1;font:800 15px/20px var(--font-display);letter-spacing:-.01em}
+.ds-bar .nm span{display:block;font:600 11px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-mint)}
+.ds-bar a{position:relative;z-index:1;color:var(--ds-ftext);text-decoration:none;font:600 13px/18px var(--font-sans);
+ border:2px solid var(--ds-ftext);border-radius:999px;padding:7px 14px;white-space:nowrap;background:var(--ds-navy)}
+.ds-bar a:focus-visible{outline:3px solid var(--ds-mint);outline-offset:2px}
+.ds-foot{max-width:680px;margin:18px auto 0;text-align:center;font:400 13px/20px var(--font-sans);color:var(--ds-muted)}
+.ds-foot b{font-family:var(--font-display);color:var(--ds-ink)}
+
+body{font-family:var(--font-sans)!important}
+h1,h2,h3{font-family:var(--font-display)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px}
+
+/* Başlık bandı: frame-navy zemin, eğik şerit motifi, gradyan yok */
+.head{background:var(--ds-navy)!important;overflow:hidden}
+.head>*{position:relative;z-index:1}
+.head{padding-right:84px!important}
+.head::before{content:"";position:absolute;top:0;bottom:0;right:-34px;width:84px;background:var(--ds-navy2);transform:skewX(-14deg);z-index:0}
+.head::after{background:none!important;top:0!important;left:auto!important;right:58px!important;width:6px!important;height:100%!important;
+ transform:skewX(-14deg);background-color:var(--ds-hl)!important;z-index:0}
+.head .kicker{color:var(--ds-mint)!important}
+.head h1{font-family:var(--font-display)!important;letter-spacing:-.02em}
+.head p{color:var(--ds-fmuted)!important}
+
+.btn{font-family:var(--font-display)!important;border-radius:999px!important}
+.card{border-radius:20px!important;box-shadow:0 1px 2px rgba(10,37,64,.06),0 8px 24px rgba(10,37,64,.08)!important}
+.contract::before,.contract::after{background:var(--ds-hl)!important}
+.one-note{border-left-color:var(--ds-hl)!important}
+
+</style>
+</head>
+<body>
+<div class="ds-bar"><div class="nm"><span>Finansal Wellbeing Araçları</span>Banu Delen</div><a href="../">Tüm araçlar</a></div>
+<div class="wrap">
+  <div class="card">
+    <div class="head">
+      <div class="kicker">Finansal Okuryazarlık Serisi</div>
+      <h1>Aksiyon Taahhüdü</h1>
+      <p>Bilmek bir şey. Yapmak başka bir şey. Bugün öğrendiklerinden birini davranışa çevir.</p>
+    </div>
+
+    <div class="body">
+
+      <!-- ADIM 1 -->
+      <div id="s1">
+        <p class="intro-lead">Eğitimin en önemli üç dakikası bu. Aşağıda seçeceğin tek cümle, 30 gün sonra sana sorulacak.</p>
+        <div class="one-note">
+          <b>Tek bir davranış seç.</b> İki değil, beş değil. Aynı anda tek bir alışkanlığa odaklananların başarma oranı belirgin şekilde yüksek.
+        </div>
+
+        <div class="step-label"><div class="num">1</div><div class="txt">Ne yapacaksın?</div></div>
+        <p class="step-sub">Önümüzdeki 30 günde atacağın <b>tek</b> somut adım.</p>
+        <div id="behList"></div>
+        <div id="ownWrap" class="hide field" style="margin-top:4px">
+          <label>Kendi adımını yaz</label>
+          <input type="text" id="ownBeh" placeholder="Örn. Kredi kartı ekstremdeki faiz oranını bulacağım" autocomplete="off">
+          <button class="btn" id="ownBehBtn">Devam</button>
+        </div>
+      </div>
+
+      <!-- ADIM 2 -->
+      <div id="s2" class="hide">
+        <div class="step-label"><div class="num">2</div><div class="txt">Ne zaman yapacaksın?</div></div>
+        <p class="step-sub">“Yakında” bir tarih değildir. Kararı hatırlamaya değil, <b>somut bir olaya</b> bağla.</p>
+        <div id="trigList"></div>
+        <div id="ownTrigWrap" class="hide field" style="margin-top:4px">
+          <label>Kendi tetikleyicini yaz</label>
+          <input type="text" id="ownTrig" placeholder="Örn. Pazar akşamı kahvemi içerken" autocomplete="off">
+          <button class="btn" id="ownTrigBtn">Devam</button>
+        </div>
+        <button class="btn ghost" onclick="go(1)">Geri</button>
+      </div>
+
+      <!-- ADIM 3 -->
+      <div id="s3" class="hide">
+        <div class="contract">
+          <div class="lbl">Davranış Sözleşmem</div>
+          <div class="txt" id="ctext"></div>
+          <div class="date" id="cdate"></div>
+        </div>
+
+        <div class="field" style="margin-bottom:18px">
+          <label>Eşleştirme kodun</label>
+          <input type="text" id="code" placeholder="AY1434" autocomplete="off" maxlength="12">
+          <div class="hint">Eğitimin başında yazdığın kodun aynısı. Örnek: <b>AY1434</b></div>
+        </div>
+
+        <div class="warn">
+          <b>Bu ekranın görüntüsünü al.</b> 30 gün sonra sana tek bir soru soracağım: yazdığın şeyi yaptın mı?
+          Ekran görüntüsü olmadan çoğu kişi taahhüdünü hatırlamıyor.
+        </div>
+
+        <button class="btn" id="copyBtn">Metni Kopyala</button>
+        <button class="btn ghost" onclick="go(1)">Baştan Seç</button>
+
+        <div class="check-box">
+          <div class="check-head">30 GÜN SONRA SORULACAK TEK SORU</div>
+          <div class="check-row"><span class="bx">☐</span><span>Evet, yaptım</span></div>
+          <div class="check-row"><span class="bx">☐</span><span>Kısmen yaptım</span></div>
+          <div class="check-row"><span class="bx">☐</span><span>Yapmadım</span></div>
+          <div class="check-row"><span class="bx">☐</span><span>Taahhüdümü hatırlamıyorum</span></div>
+        </div>
+
+        <div class="disclaimer">
+          Banu Delen · Finansal Okuryazarlık Eğitim Programı.
+          Bu araç eğitim ve farkındalık amaçlıdır; finansal danışmanlık değildir.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ds-foot"><b>Banu Delen</b> · Finansal wellbeing eğitimi<br>Eğitim ve farkındalık amaçlıdır. Yatırım tavsiyesi değildir.</div>
+<script>
+/* [görünen etiket, açıklama, cümle içi hâli] */
+const BEHAVIORS=[
+  ["Acil durum fonu için ayrı bir hesap açacağım","Ve adını koyacağım. İsimlendirilen hesaba dokunma olasılığı düşer.","acil durum fonu için ayrı bir hesap açacağım"],
+  ["Otomatik birikim talimatı kuracağım","Kalanı biriktirmek yerine, biriktirdikten sonra kalanı harcamak.","otomatik birikim talimatı kuracağım"],
+  ["İşveren BES katkımı kontrol edeceğim","Kullanılmayan işveren katkısı, masada bırakılan paradır.","işveren BES katkımı kontrol edeceğim"],
+  ["Kredi kartımın faiz oranını öğreneceğim","Çoğu kişi ödediği faizi bilmez. İlk adım görmek.","kredi kartımın faiz oranını öğreneceğim"],
+  ["Bir ay boyunca harcamalarımı kaydedeceğim","Yargılamadan, sadece kayıt. Gerisi kendiliğinden gelir.","bir ay boyunca harcamalarımı kaydedeceğim"],
+  ["Yatırımlarımın reel getirisini hesaplayacağım","Nominal değil reel — enflasyondan sonra geriye ne kaldı?","yatırımlarımın reel getirisini hesaplayacağım"],
+  ["Hayat sigortası / BES lehtarımı kontrol edeceğim","Beş dakikalık iş, aylarca sürecek bir süreci önler.","hayat sigortası / BES lehtarımı kontrol edeceğim"],
+  ["__OWN__","Kendi adımımı yazacağım"]
+];
+const TRIGGERS=[
+  ["maaşım yattığı gün",""],
+  ["bu hafta içinde bir öğle arasında",""],
+  ["bu akşam eve gidince",""],
+  ["yarın sabah işe başlamadan önce",""],
+  ["__OWN__","Kendi tetikleyicimi yazacağım"]
+];
+
+let beh=null, trig=null;
+
+function build(elId, items, ownWrapId, ownInputId, onPick){
+  const box=document.getElementById(elId); box.innerHTML='';
+  items.forEach(it=>{
+    const b=document.createElement('button');
+    b.className='pick';
+    b.innerHTML = it[0]==='__OWN__' ? it[1]
+      : it[0]+(it[1]?'<small>'+it[1]+'</small>':'');
+    b.onclick=()=>{
+      [...box.children].forEach(c=>c.classList.remove('sel'));
+      b.classList.add('sel');
+      const w=document.getElementById(ownWrapId);
+      if(it[0]==='__OWN__'){ w.classList.remove('hide'); document.getElementById(ownInputId).focus(); }
+      else { w.classList.add('hide'); onPick(it[2] || it[0]); }
+    };
+    box.appendChild(b);
+  });
+}
+
+build('behList', BEHAVIORS, 'ownWrap','ownBeh', v=>{ beh=v; setTimeout(()=>go(2),160); });
+build('trigList', TRIGGERS, 'ownTrigWrap','ownTrig', v=>{ trig=v; setTimeout(()=>go(3),160); });
+
+document.getElementById('ownBehBtn').onclick=()=>{
+  const v=document.getElementById('ownBeh').value.trim();
+  if(v.length<5){document.getElementById('ownBeh').style.borderColor='var(--red)';return;}
+  beh=v; go(2);
+};
+document.getElementById('ownTrigBtn').onclick=()=>{
+  const v=document.getElementById('ownTrig').value.trim();
+  if(v.length<3){document.getElementById('ownTrig').style.borderColor='var(--red)';return;}
+  trig=v; go(3);
+};
+['ownBeh','ownTrig'].forEach(id=>
+  document.getElementById(id).addEventListener('input',e=>e.target.style.borderColor=''));
+
+function go(n){
+  if(n===2&&!beh) return;
+  if(n===3&&!trig) return;
+  ['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).classList.toggle('hide', i!==n-1));
+  if(n===3) buildContract();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+
+function buildContract(){
+  const sentence = trig.charAt(0).toLocaleUpperCase('tr')+trig.slice(1)+', '+beh+'.';
+  document.getElementById('ctext').textContent=sentence;
+  const d=new Date(); d.setDate(d.getDate()+30);
+  const ds=d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear();
+  document.getElementById('cdate').innerHTML='Kontrol tarihi: <b>'+ds+'</b>';
+
+  document.getElementById('copyBtn').onclick=()=>{
+    const kod=document.getElementById('code').value.trim().toUpperCase();
+    const txt='DAVRANIŞ SÖZLEŞMEM\n'+sentence+'\n\nKontrol tarihi: '+ds+(kod?'\nKod: '+kod:'');
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(txt).then(()=>{
+        const b=document.getElementById('copyBtn');
+        b.textContent='Kopyalandı ✓';
+        setTimeout(()=>b.textContent='Metni Kopyala',1800);
+      });
+    }
+  };
+}
+</script>
+</body>
+</html>

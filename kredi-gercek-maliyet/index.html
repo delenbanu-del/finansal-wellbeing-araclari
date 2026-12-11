@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kredi Gerçek Maliyet Hesaplayıcı · Banu Delen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f8fc;
+  --surface: #FFFFFF;
+  --surface2: #eaf0f9;
+  --surface3: #eaf0f9;
+  --border: rgba(30,80,140,0.12);
+  --border2: rgba(30,80,140,0.2);
+  --text: #0a1f44;
+  --text2: #4a5b78;
+  --text3: #4a5b78;
+  --accent: #17356f;
+  --accent2: #17356f;
+  --gold: #17356f;
+  --gold2: #17356f;
+  --green: #0b7a6e;
+  --green2: #0b7a6e;
+  --purple: #14306b;
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Figtree', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Grid noise texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 10% 50%, rgba(26,86,160,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 20%, rgba(26,86,160,0.04) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.layout {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  margin-bottom: 2.5rem;
+}
+.header-eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #17356f;
+  margin-bottom: 10px;
+}
+.header-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header-title span { color: #17356f; }
+.header-sub {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+/* Main grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .header-title { font-size: 26px; }
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.5rem;
+}
+.card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a5b78;
+  margin-bottom: 1.25rem;
+}
+
+/* Input fields */
+.field { margin-bottom: 1.1rem; }
+.field:last-child { margin-bottom: 0; }
+.field-label {
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.field-hint {
+  font-size: 11px;
+  color: var(--text3);
+}
+.input-wrap {
+  position: relative;
+}
+.input-prefix {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--text3);
+  pointer-events: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+}
+input[type="number"], input[type="text"], select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-family: 'Figtree', sans-serif;
+  font-size: 15px;
+  padding: 10px 12px 10px 36px;
+  outline: none;
+  transition: border-color 0.15s;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+input[type="number"]:focus, select:focus {
+  border-color: #17356f;
+}
+select { padding-left: 12px; cursor: pointer; appearance: none; }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  pointer-events: none;
+  font-size: 12px;
+}
+
+/* Slider */
+.slider-wrap { margin-bottom: 1.1rem; }
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: var(--surface3);
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #17356f;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.slider-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 52px;
+  text-align: right;
+}
+
+/* Toggle switch */
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 13px; color: var(--text2); }
+.toggle-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--surface3);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 1px solid var(--border2);
+}
+.toggle input:checked + .toggle-track { background: #17356f; border-color: #17356f; }
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.toggle input:checked + .toggle-track::after { transform: translateX(16px); }
+
+/* Results */
+.result-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  margin-bottom: 16px;
+  grid-column: 1 / -1;
+}
+.shock-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #17356f;
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -1px;
+}
+.shock-label {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 1.25rem;
+}
+.shock-label strong { color: var(--gold); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 500px) { .metrics-grid { grid-template-columns: 1fr 1fr; } }
+
+.metric {
+  background: var(--surface2);
+  border-radius: var(--r-sm);
+  padding: 12px;
+}
+.metric-label {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+.metric-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.metric-value.danger { color: #b8420f; }
+.metric-value.warn { color: #b8420f; }
+.metric-value.good { color: #0b7a6e; }
+
+/* Cost breakdown bar */
+.bar-section { margin-bottom: 1.25rem; }
+.bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 5px;
+}
+.bar-track {
+  height: 8px;
+  background: var(--surface3);
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+  gap: 1px;
+}
+.bar-seg {
+  height: 100%;
+  border-radius: 0;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.bar-seg:first-child { border-radius: 99px 0 0 99px; }
+.bar-seg:last-child { border-radius: 0 99px 99px 0; }
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text2);
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Breakdown table */
+.breakdown-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  margin-bottom: 16px;
+}
+.brow-table { width: 100%; border-collapse: collapse; }
+.brow-table tr { border-bottom: 1px solid var(--border); }
+.brow-table tr:last-child { border-bottom: none; }
+.brow-table td {
+  padding: 9px 0;
+  font-size: 13px;
+  color: var(--text2);
+  vertical-align: middle;
+}
+.brow-table td:last-child {
+  text-align: right;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.brow-table tr.total td {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 14px;
+  padding-top: 12px;
+}
+.brow-table tr.total td:last-child { color: #17356f; font-size: 16px; }
+.dot-row {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+/* Amortization toggle */
+.amort-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  cursor: pointer;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  color: var(--text2);
+}
+.amort-toggle:hover { color: var(--text); }
+.amort-table-wrap { display: none; margin-top: 10px; max-height: 300px; overflow-y: auto; }
+.amort-table-wrap.open { display: block; }
+.amort-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.amort-table th {
+  text-align: left;
+  padding: 6px 8px;
+  background: #eaf0f9;
+  color: #4a5b78;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+}
+.amort-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'Figtree', sans-serif;
+}
+.amort-table td.num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; color: var(--text); }
+.amort-table td.red { color: #b8420f; }
+.amort-table td.grn { color: #0b7a6e; }
+.amort-table tr:hover td { background: var(--surface2); }
+
+/* Alert box */
+.alert {
+  background: rgba(180,40,20,0.06);
+  border: 1px solid rgba(180,40,20,0.2);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #b8420f;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+}
+.alert-gold {
+  background: rgba(26,86,160,0.07);
+  border-color: rgba(26,86,160,0.2);
+  color: #14306b;
+}
+.alert-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+/* Credit */
+.credit {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 12px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+.credit strong { color: var(--text2); }
+
+:root{
+ --ds-surface:#f6f8fc;--ds-raised:#ffffff;--ds-sunken:#eaf0f9;--ds-ink:#0a2540;--ds-muted:#4a5b78;
+ --ds-border:#d5dce9;--ds-border-strong:#7a8aa6;--ds-brand:#17356f;--ds-accent:#0b7a6e;--ds-hl:#f5b335;
+ --ds-loss:#b8420f;--ds-focus:#2556d9;--ds-navy:#0a1f44;--ds-navy2:#14306b;--ds-ftext:#ffffff;
+ --ds-fmuted:#c3cfe6;--ds-mint:#3fd1be;--ds-coral:#ff9a62;
+ --font-display:"Plus Jakarta Sans",system-ui,sans-serif;--font-sans:"Figtree",system-ui,sans-serif;
+ --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+
+.ds-bar{position:relative;overflow:hidden;background:var(--ds-navy);color:var(--ds-ftext);
+ display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:-16px -16px 16px;
+ font-family:var(--font-sans)}
+.ds-bar::before{content:"";position:absolute;top:0;bottom:0;right:64px;width:64px;background:var(--ds-navy2);transform:skewX(-14deg)}
+.ds-bar::after{content:"";position:absolute;top:0;bottom:0;right:140px;width:6px;background:var(--ds-hl);transform:skewX(-14deg)}
+.ds-bar .nm{position:relative;z-index:1;font:800 15px/20px var(--font-display);letter-spacing:-.01em}
+.ds-bar .nm span{display:block;font:600 11px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-mint)}
+.ds-bar a{position:relative;z-index:1;color:var(--ds-ftext);text-decoration:none;font:600 13px/18px var(--font-sans);
+ border:2px solid var(--ds-ftext);border-radius:999px;padding:7px 14px;white-space:nowrap;background:var(--ds-navy)}
+.ds-bar a:focus-visible{outline:3px solid var(--ds-mint);outline-offset:2px}
+.ds-foot{max-width:680px;margin:18px auto 0;text-align:center;font:400 13px/20px var(--font-sans);color:var(--ds-muted)}
+.ds-foot b{font-family:var(--font-display);color:var(--ds-ink)}
+
+body{font-family:var(--font-sans)!important}
+h1,h2,h3{font-family:var(--font-display)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px}
+
+html,body{overflow-x:hidden}
+body::before{display:none!important}
+.header{position:relative;overflow:hidden;background:var(--ds-navy);border-radius:20px;padding:28px 24px}
+.header>*{position:relative;z-index:1}
+.header{padding-right:84px!important}
+.header::before{content:"";position:absolute;top:0;bottom:0;right:-34px;width:84px;background:var(--ds-navy2);transform:skewX(-14deg)}
+.header::after{content:"";position:absolute;top:0;bottom:0;right:58px;width:6px;background:var(--ds-hl);transform:skewX(-14deg)}
+.header-eyebrow{color:var(--ds-mint)!important;font-family:var(--font-sans)!important;font-weight:700!important}
+.header-title{color:#fff!important;font-family:var(--font-display)!important;font-weight:800!important}
+.header-title span{color:var(--ds-hl)!important}
+.header-sub{color:var(--ds-fmuted)!important}
+.card{border-radius:20px!important;box-shadow:0 1px 2px rgba(10,37,64,.06),0 8px 24px rgba(10,37,64,.08)}
+.layout{padding-top:16px!important}
+[class*="value"],[class*="amount"],input{font-variant-numeric:tabular-nums}
+
+</style>
+</head>
+<body>
+<div class="ds-bar"><div class="nm"><span>Finansal Wellbeing Araçları</span>Banu Delen</div><a href="../">Tüm araçlar</a></div>
+<div class="layout">
+
+  <div class="header">
+    <div class="header-eyebrow">Banu Delen — Finansal Okuryazarlık Eğitimi</div>
+    <h1 class="header-title">Kredinin <span>gerçek</span> maliyeti</h1>
+    <p class="header-sub">Faiz, BSMV, KKDF ve sigorta dahil — bankanın göstermediği rakamı hesapla.</p>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- INPUT PANEL -->
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Kredi bilgileri</div>
+
+        <div class="field">
+          <div class="field-label">Kredi tutarı</div>
+          <div class="input-wrap">
+            <span class="input-prefix">TL</span>
+            <input type="number" id="inp-amount" value="100000" min="1000" max="10000000" step="1000" oninput="calc()">
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="field-label">
+            <span>Vade</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="sl-months" min="3" max="120" value="24" step="1" oninput="syncVade(this.value);calc()">
+            <span class="slider-val" id="vade-label">24 ay</span>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="field-label">
+            <span>Aylık faiz oranı</span>
+            <span class="field-hint" id="yillik-label">Yıllık ≈ %43,9</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="sl-rate" min="0.5" max="8" value="3.09" step="0.01" oninput="syncFaiz(this.value);calc()">
+            <span class="slider-val" id="faiz-label">%3,09</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Manuel faiz girişi (isteğe bağlı)</div>
+          <div class="input-wrap">
+            <span class="input-prefix">%</span>
+            <input type="number" id="inp-rate" value="3.09" min="0.01" max="20" step="0.01" oninput="syncFaizManuel(this.value);calc()" placeholder="aylık">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ek maliyetler</div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">BSMV</div>
+            <div class="toggle-sub">Faiz üzerinden %15</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="chk-bsmv" checked onchange="calc()"><span class="toggle-track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">KKDF</div>
+            <div class="toggle-sub">Faiz üzerinden %15</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="chk-kkdf" checked onchange="calc()"><span class="toggle-track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Hayat sigortası</div>
+            <div class="toggle-sub">Peşin ödenen toplam prim</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="chk-sigorta" checked onchange="toggleSigorta();calc()"><span class="toggle-track"></span></label>
+        </div>
+        <div id="sigorta-field" style="margin-top:10px;">
+          <div class="input-wrap">
+            <span class="input-prefix">TL</span>
+            <input type="number" id="inp-sigorta" value="150" min="0" placeholder="toplam prim" oninput="calc()">
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Ekspertiz / Dosya masrafı</div>
+            <div class="toggle-sub">Sabit ücret</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="chk-dosya" onchange="toggleDosya();calc()"><span class="toggle-track"></span></label>
+        </div>
+        <div id="dosya-field" style="display:none;margin-top:10px;">
+          <div class="input-wrap">
+            <span class="input-prefix">TL</span>
+            <input type="number" id="inp-dosya" value="500" min="0" oninput="calc()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div>
+      <div class="result-hero">
+        <div class="card-title">Gerçek toplam maliyet</div>
+        <div class="shock-number" id="res-toplam">—</div>
+        <div class="shock-label">Bankaya ödeyeceğin toplam tutar · <strong id="res-faiz-yuzdesi">—</strong> fazla ödeme</div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">Aylık taksit</div>
+            <div class="metric-value" id="res-taksit">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Toplam faiz</div>
+            <div class="metric-value danger" id="res-toplam-faiz">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">BSMV + KKDF</div>
+            <div class="metric-value warn" id="res-vergiler">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Sigorta toplamı</div>
+            <div class="metric-value warn" id="res-sigorta">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Efektif yıllık maliyet</div>
+            <div class="metric-value danger" id="res-eym">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Anapara geri ödeme</div>
+            <div class="metric-value good" id="res-anapara">—</div>
+          </div>
+        </div>
+
+        <div class="bar-section">
+          <div class="bar-label-row">
+            <span>Ödeme dağılımı</span>
+            <span id="bar-toplam-text">—</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-seg" id="bar-anapara" style="background:#0b7a6e;width:0%"></div>
+            <div class="bar-seg" id="bar-faiz" style="background:#b8420f;width:0%"></div>
+            <div class="bar-seg" id="bar-vergi" style="background:#f5b335;width:0%"></div>
+            <div class="bar-seg" id="bar-sig" style="background:#14306b;width:0%"></div>
+          </div>
+          <div class="bar-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#0b7a6e"></div>Anapara</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#b8420f"></div>Faiz</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f5b335"></div>BSMV+KKDF</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#14306b"></div>Sigorta</div>
+          </div>
+        </div>
+
+        <div id="alert-box"></div>
+      </div>
+
+      <!-- COST BREAKDOWN -->
+      <div class="breakdown-card">
+        <div class="card-title">Maliyet kırılımı</div>
+        <table class="brow-table">
+          <tr>
+            <td><span class="dot-row" style="background:#0b7a6e"></span>Anapara</td>
+            <td id="brow-anapara">—</td>
+          </tr>
+          <tr>
+            <td><span class="dot-row" style="background:#b8420f"></span>Faiz toplamı</td>
+            <td id="brow-faiz">—</td>
+          </tr>
+          <tr>
+            <td><span class="dot-row" style="background:#f5b335"></span>BSMV (%15 faiz üzerinden)</td>
+            <td id="brow-bsmv">—</td>
+          </tr>
+          <tr>
+            <td><span class="dot-row" style="background:#f5b335"></span>KKDF (%15 faiz üzerinden)</td>
+            <td id="brow-kkdf">—</td>
+          </tr>
+          <tr>
+            <td><span class="dot-row" style="background:#14306b"></span>Hayat sigortası</td>
+            <td id="brow-sigorta">—</td>
+          </tr>
+          <tr>
+            <td><span class="dot-row" style="background:#4a5b78"></span>Dosya/Ekspertiz masrafı</td>
+            <td id="brow-dosya">—</td>
+          </tr>
+          <tr class="total">
+            <td>TOPLAM ÖDEME</td>
+            <td id="brow-toplam">—</td>
+          </tr>
+        </table>
+
+        <button class="amort-toggle" onclick="toggleAmort()">
+          <span id="amort-arrow">▶</span> Aylık ödeme planını göster
+        </button>
+        <div class="amort-table-wrap" id="amort-wrap">
+          <table class="amort-table">
+            <thead>
+              <tr>
+                <th>Ay</th>
+                <th>Taksit</th>
+                <th>Anapara</th>
+                <th>Faiz+vergi</th>
+                <th>Kalan borç</th>
+              </tr>
+            </thead>
+            <tbody id="amort-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="credit">
+    <strong>Banu Delen</strong> — Finance Educator & Executive Coach<br>
+    Bu araç "Finansal Okuryazarlık Eğitimi" programının bir parçasıdır. Sonuçlar bilgilendirme amaçlıdır, resmi teklif değildir.<br>
+    delenbanu@gmail.com · 0535 975 83 20
+  </div>
+</div>
+
+<div class="ds-foot"><b>Banu Delen</b> · Finansal wellbeing eğitimi<br>Eğitim ve farkındalık amaçlıdır. Yatırım tavsiyesi değildir.</div>
+<script>
+function fmt(n) {
+  return Math.round(n).toLocaleString('tr-TR') + ' TL';
+}
+function fmtPct(n) {
+  return '%' + n.toFixed(1).replace('.', ',');
+}
+
+function syncVade(v) {
+  document.getElementById('vade-label').textContent = v + ' ay';
+}
+function syncFaiz(v) {
+  const r = parseFloat(v);
+  document.getElementById('faiz-label').textContent = '%' + r.toFixed(2).replace('.', ',');
+  document.getElementById('inp-rate').value = r.toFixed(2);
+  const yillik = (Math.pow(1 + r/100, 12) - 1) * 100;
+  document.getElementById('yillik-label').textContent = 'Yıllık ≈ %' + yillik.toFixed(1).replace('.', ',');
+}
+function syncFaizManuel(v) {
+  const r = Math.min(Math.max(parseFloat(v) || 0, 0.01), 20);
+  document.getElementById('sl-rate').value = Math.min(r, 8);
+  document.getElementById('faiz-label').textContent = '%' + r.toFixed(2).replace('.', ',');
+  const yillik = (Math.pow(1 + r/100, 12) - 1) * 100;
+  document.getElementById('yillik-label').textContent = 'Yıllık ≈ %' + yillik.toFixed(1).replace('.', ',');
+}
+function toggleSigorta() {
+  const chk = document.getElementById('chk-sigorta').checked;
+  document.getElementById('sigorta-field').style.display = chk ? 'block' : 'none';
+}
+function toggleDosya() {
+  const chk = document.getElementById('chk-dosya').checked;
+  document.getElementById('dosya-field').style.display = chk ? 'block' : 'none';
+}
+function toggleAmort() {
+  const wrap = document.getElementById('amort-wrap');
+  const arrow = document.getElementById('amort-arrow');
+  wrap.classList.toggle('open');
+  arrow.textContent = wrap.classList.contains('open') ? '▼' : '▶';
+}
+
+function calc() {
+  const P = parseFloat(document.getElementById('inp-amount').value) || 0;
+  const n = parseInt(document.getElementById('sl-months').value) || 12;
+  const rAylik = parseFloat(document.getElementById('inp-rate').value) / 100 || 0;
+
+  const bsmv = document.getElementById('chk-bsmv').checked ? 0.15 : 0;
+  const kkdf = document.getElementById('chk-kkdf').checked ? 0.15 : 0;
+  const sigorta = document.getElementById('chk-sigorta').checked;
+  const dosyaChk = document.getElementById('chk-dosya').checked;
+  const dosyaMasraf = dosyaChk ? (parseFloat(document.getElementById('inp-dosya').value) || 0) : 0;
+  const sigortaAylikInput = parseFloat(document.getElementById('inp-sigorta').value) || 0;
+
+  // Efektif aylık faiz (faiz + BSMV + KKDF)
+  const rEfektif = rAylik * (1 + bsmv + kkdf);
+
+  // Aylık taksit (eşit taksitli amortisman)
+  let taksit;
+  if (rEfektif === 0) {
+    taksit = P / n;
+  } else {
+    taksit = P * rEfektif * Math.pow(1 + rEfektif, n) / (Math.pow(1 + rEfektif, n) - 1);
+  }
+
+  // Sigorta (peşin ödenen toplam prim)
+  const sigortaToplam = sigorta ? sigortaAylikInput : 0;
+  const sigortaAylik = sigortaToplam / n;
+
+  // Toplam ödemeler
+  const toplamTaksit = taksit * n;
+  const toplamFaizBrut = toplamTaksit - P; // faiz + vergi dahil
+  const toplamFaizNet = toplamFaizBrut / (1 + bsmv + kkdf);
+  const toplamBsmv = toplamFaizNet * bsmv;
+  const toplamKkdf = toplamFaizNet * kkdf;
+  const toplamVergi = toplamBsmv + toplamKkdf;
+
+  const genelToplam = toplamTaksit + sigortaToplam + dosyaMasraf;
+  const fazlaOdeme = genelToplam - P;
+  const fazlaPct = (fazlaOdeme / P) * 100;
+
+  // EYM (Efektif Yıllık Maliyet)
+  // Yöntem: tüm nakit çıkışlarının bugünkü değeri anaparaya eşit olduğu
+  // aylık iç verim oranını bul (IRR), sonra yıllığa çevir.
+  // Nakit akışları: 0. ay: +(P - dosyaMasraf - sigortaToplam), aylar 1..n: -taksit
+  const cf0 = P - dosyaMasraf - sigortaToplam; // net kredi tutarı (masraflar peşin ödendi)
+  // Newton-Raphson ile IRR bul
+  let r = rEfektif; // başlangıç tahmini
+  for (let iter = 0; iter < 200; iter++) {
+    if (r <= 0) { r = 0.001; }
+    let f = -cf0;
+    let df = 0;
+    for (let i = 1; i <= n; i++) {
+      const disc = Math.pow(1 + r, i);
+      f  += taksit / disc;
+      df -= i * taksit / (disc * (1 + r));
+    }
+    const step = f / df;
+    r -= step;
+    r = Math.max(r, 0.0001); // negatife düşme
+    if (Math.abs(step) < 1e-10) break;
+  }
+  const eymPct = (Math.pow(1 + r, 12) - 1) * 100; // bileşik yıllık
+
+  // Amortisman tablosu
+  let kalan = P;
+  const amortRows = [];
+  for (let i = 1; i <= n; i++) {
+    const faizTutar = kalan * rAylik;
+    const vergiTutar = faizTutar * (bsmv + kkdf);
+    const anaparaTutar = taksit - faizTutar - vergiTutar;
+    kalan = Math.max(0, kalan - anaparaTutar);
+    amortRows.push({ ay: i, taksit: taksit + sigortaAylik, anapara: anaparaTutar, faizVergi: faizTutar + vergiTutar + sigortaAylik, kalan });
+  }
+
+  // --- RENDER ---
+  document.getElementById('res-toplam').textContent = fmt(genelToplam);
+  document.getElementById('res-faiz-yuzdesi').textContent = fmtPct(fazlaPct);
+  document.getElementById('res-taksit').textContent = fmt(taksit + sigortaAylik);
+  document.getElementById('res-toplam-faiz').textContent = fmt(toplamFaizBrut);
+  document.getElementById('res-vergiler').textContent = fmt(toplamVergi);
+  document.getElementById('res-sigorta').textContent = fmt(sigortaToplam);
+  document.getElementById('res-eym').textContent = fmtPct(eymPct);
+  document.getElementById('res-anapara').textContent = fmt(P);
+
+  // Bar
+  const bP = (P / genelToplam) * 100;
+  const bF = (toplamFaizNet / genelToplam) * 100;
+  const bV = (toplamVergi / genelToplam) * 100;
+  const bS = ((sigortaToplam + dosyaMasraf) / genelToplam) * 100;
+  document.getElementById('bar-anapara').style.width = bP + '%';
+  document.getElementById('bar-faiz').style.width = bF + '%';
+  document.getElementById('bar-vergi').style.width = bV + '%';
+  document.getElementById('bar-sig').style.width = bS + '%';
+  document.getElementById('bar-toplam-text').textContent = fmt(genelToplam);
+
+  // Breakdown
+  document.getElementById('brow-anapara').textContent = fmt(P);
+  document.getElementById('brow-faiz').textContent = fmt(toplamFaizNet);
+  document.getElementById('brow-bsmv').textContent = document.getElementById('chk-bsmv').checked ? fmt(toplamBsmv) : '—';
+  document.getElementById('brow-kkdf').textContent = document.getElementById('chk-kkdf').checked ? fmt(toplamKkdf) : '—';
+  document.getElementById('brow-sigorta').textContent = sigorta ? fmt(sigortaToplam) : '—';
+  document.getElementById('brow-dosya').textContent = dosyaChk ? fmt(dosyaMasraf) : '—';
+  document.getElementById('brow-toplam').textContent = fmt(genelToplam);
+
+  // Alert
+  let alertHTML = '';
+  if (fazlaPct > 80) {
+    alertHTML += `<div class="alert"><span class="alert-icon">⚠</span><span>Bu kredide anaparanın <strong>%${Math.round(fazlaPct)}'i kadar fazla ödeme</strong> yapıyorsun. ${n} ayda ödediğin her 100 TL'nin sadece ${Math.round(P/genelToplam*100)} TL'si anapara.</span></div>`;
+  }
+  if (eymPct > 60) {
+    alertHTML += `<div class="alert alert-gold"><span class="alert-icon">★</span><span>Efektif yıllık maliyet <strong>${fmtPct(eymPct)}</strong>. Bu krediyi almadan önce: aynı parayı yatırım aracında değerlendirmek ne kazandırırdı?</span></div>`;
+  }
+  document.getElementById('alert-box').innerHTML = alertHTML;
+
+  // Amortisman tablosu
+  const tbody = document.getElementById('amort-body');
+  tbody.innerHTML = amortRows.map(r => `
+    <tr>
+      <td>${r.ay}</td>
+      <td class="num">${Math.round(r.taksit).toLocaleString('tr-TR')}</td>
+      <td class="num grn">${Math.round(r.anapara).toLocaleString('tr-TR')}</td>
+      <td class="num red">${Math.round(r.faizVergi).toLocaleString('tr-TR')}</td>
+      <td class="num">${Math.round(r.kalan).toLocaleString('tr-TR')}</td>
+    </tr>`).join('');
+}
+
+// Init
+syncVade(24);
+syncFaiz(3.09);
+calc();
+</script>
+</body>
+</html>
