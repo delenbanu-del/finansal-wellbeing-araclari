@@ -152,18 +152,20 @@ const fmt=n=>{ n=Math.round(n);
   return n.toLocaleString('tr-TR')+" ₺"; };
 let showLate=false, showInf=false;
 
-function series(monthly, init, annual, years, inflation){
-  // aylık bileşik; reel istenirse aylık enflasyonla deflate
+function series(monthly, init, annual, years, inflation, offsetMonths){
+  // aylık bileşik; reel istenirse hem birikim hem yatırılan tutar
+  // aynı aylık enflasyonla bugünkü paraya çevrilir (her yatırım kendi ayının iskontosuyla)
+  const off=offsetMonths||0;
   const rm=Math.pow(1+annual,1/12)-1;
   const im=inflation? Math.pow(1+inflation,1/12)-1 : 0;
-  const pts=[]; let bal=init, contrib=init;
-  pts.push({y:0, bal:init, contrib:init});
+  const d=m=> inflation? Math.pow(1+im, m+off) : 1;
+  const pts=[]; let bal=init, contrib=init/d(0);
+  pts.push({y:0, bal:init/d(0), contrib:contrib});
   for(let m=1;m<=years*12;m++){
     bal=bal*(1+rm)+monthly;
-    contrib+=monthly;
+    contrib+=monthly/d(m);
     if(m%12===0){
-      const defl = inflation? Math.pow(1+im, m) : 1;
-      pts.push({ y:m/12, bal:bal/defl, contrib:contrib });
+      pts.push({ y:m/12, bal:bal/d(m), contrib:contrib });
     }
   }
   return pts;
@@ -187,12 +189,12 @@ function calc(){
   document.getElementById('growth').textContent=fmt(growth);
   const mult=contributed>0? (total/contributed):0;
   document.getElementById('sub').innerHTML= showInf
-    ? `Bugünkü alım gücüyle · büyümenin payı <b>${(growth/total*100||0).toFixed(0)}%</b>`
+    ? `Bugünkü alım gücüyle · yatırdığının <b>${mult.toFixed(1).replace('.',',')} katı</b> · büyümenin payı <b>${(growth/total*100||0).toFixed(0)}%</b>`
     : `Yatırdığının <b>${mult.toFixed(1).replace('.',',')} katı</b> · büyümenin payı <b>${(growth/total*100||0).toFixed(0)}%</b>`;
 
   let late=null;
   if(showLate && years>10){
-    late=series(monthly,init,annual,years-10,inf); // 10 yıl geç → 10 yıl az süre, sona hizalı
+    late=series(monthly,init,annual,years-10,inf,120); // 10 yıl geç → 10 yıl az süre, sona hizalı
   }
   draw(main, late, years);
   insight(monthly,init,annual,years,total,growth,contributed,late);
@@ -228,6 +230,7 @@ function draw(main, late, years){
 function insight(monthly,init,annual,years,total,growth,contributed,late){
   let t="";
   if(annual===0){ t="Getiri sıfırken para hiç büyümez; biriktirdiğin neyse o kalır. Şimdi getiriyi biraz yükselt ve <b>bileşik etkinin</b> nasıl devreye girdiğini izle."; }
+  else if(showInf && growth<=0){ t="Getirin enflasyonun altında kaldığı için <b>bugünkü alım gücüyle</b> birikimin, yatırdığın paranın gerisinde kalıyor. Reel olarak büyümek için getirinin enflasyonu geçmesi gerekir."; }
   else if(years>=30 && growth>contributed*2){
     t=`<b>Zamanın gücü:</b> ${years} yılda birikiminin yalnızca küçük bir kısmını sen yatırdın; gerisini paranın parayı kazanması üretti. Süreyi kısaltırsan bu büyüme dramatik şekilde çöker — Buffett etkisi tam da budur.`;
   } else if(late){
@@ -235,7 +238,7 @@ function insight(monthly,init,annual,years,total,growth,contributed,late){
   } else {
     t=`Şu an birikiminin <b>%${(growth/total*100||0).toFixed(0)}</b>’i büyümeden geliyor. Süreyi uzat ya da erken başla; getiriyi kovalamaktan çok <b>zamanı</b> uzatmak işe yarar.`;
   }
-  if(showInf) t+=" <br><br>Not: Şu an <b>bugünkü alım gücünü</b> görüyorsun (%30 enflasyon varsayımı). Nominal rakam çok daha büyük görünür — işte para yanılsaması: yüksek sayı, mutlaka yüksek zenginlik demek değildir.";
+  if(showInf) t+=" <br><br>Not: Şu an <b>bugünkü alım gücünü</b> görüyorsun (%30 enflasyon varsayımı). Hem birikim hem de yatırdığın tutar bugünkü paraya çevrildi; böylece kazanç yalnızca enflasyonun üzerindeki reel getiriyi gösterir. Nominal rakam çok daha büyük görünür — işte para yanılsaması: yüksek sayı, mutlaka yüksek zenginlik demek değildir.";
   document.getElementById('insight').innerHTML=t;
 }
 function toggleLate(){ showLate=!showLate; document.getElementById('lateT').classList.toggle('on',showLate);
