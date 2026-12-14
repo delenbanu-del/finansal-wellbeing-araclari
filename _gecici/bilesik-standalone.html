@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bileşik Getiri Simülatörü — Davranışsal Finans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#252B3C;--navyDark:#1C2030;--steel:#3D5A80;--gold:#C9A878;--teal:#5BA6A6;
+    --pos:#4F8F6F;--neg:#C76D6D;--warn:#D99A4E;--muted:#AEB6C2;--line:rgba(201,168,120,.25)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat',sans-serif;color:#EAEDF2;min-height:100vh;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(61,90,128,.35),transparent 60%),
+      radial-gradient(900px 500px at -10% 110%,rgba(201,168,120,.16),transparent 55%),
+      linear-gradient(160deg,#1C2030,#252B3C 55%,#20283b);
+    background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:26px 14px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.04;
+    background-image:radial-gradient(#fff 1px,transparent 1px);background-size:5px 5px}
+  .wrap{width:100%;max-width:680px;position:relative;z-index:1}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:20px;padding:32px 30px;backdrop-filter:blur(6px);
+    box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:13px}
+  h1{font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.5px;color:#fff;margin-bottom:10px}
+  h1 .thin{font-weight:300;color:var(--muted);display:block;font-size:17px;margin-top:7px}
+  .lead{font-weight:300;font-size:15px;line-height:1.55;color:#C9D0DC;margin-bottom:22px}
+  .result{background:rgba(201,168,120,.1);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;text-align:center}
+  .result .lab{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:4px}
+  .result .big{font-weight:800;font-size:40px;letter-spacing:-1px;color:#fff;line-height:1}
+  .result .sub{font-size:13px;color:var(--muted);font-weight:300;margin-top:8px}
+  .result .sub b{color:var(--gold);font-weight:600}
+  .chartbox{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 10px 4px;margin-bottom:8px}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--muted);font-weight:300;margin-bottom:18px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .ctrl{margin-bottom:18px}
+  .ctrl .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .ctrl .name{font-size:13.5px;color:#DCE2EC;font-weight:500}
+  .ctrl .now{font-weight:700;font-size:16px;color:var(--gold)}
+  input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:5px;
+    background:rgba(255,255,255,.12);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+    background:var(--gold);cursor:pointer;box-shadow:0 3px 10px rgba(201,168,120,.5);border:3px solid #20283b}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);cursor:pointer;border:3px solid #20283b}
+  .split{display:flex;gap:10px;margin-bottom:18px}
+  .split div{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:13px 14px}
+  .split .lab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .split .num{font-weight:700;font-size:18px;color:#fff}
+  .split .num.g{color:var(--teal)}
+  .toggle{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:13.5px;color:#DCE2EC;cursor:pointer;user-select:none}
+  .sw{width:42px;height:24px;border-radius:14px;background:rgba(255,255,255,.14);position:relative;transition:.2s;flex:none}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+  .toggle.on .sw{background:var(--teal)}.toggle.on .sw::after{left:21px}
+  .qabox{background:rgba(201,168,120,.08);border:1px solid var(--line);border-radius:13px;padding:17px 19px;margin-top:6px}
+  .qabox p{font-size:14px;font-weight:300;line-height:1.6;color:#DCE2EC}.qabox b{color:var(--gold);font-weight:600}
+  .foot{text-align:center;margin-top:18px;font-size:11.5px;color:var(--muted);font-weight:300}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+
+  <div class="kicker">Davranışsal Finans · Hesaplayıcı</div>
+  <h1>Bileşik Getiri Simülatörü<span class="thin">Asıl sihir getiri değil, zaman.</span></h1>
+  <p class="lead">Kaydırıcılarla oyna; biriken paranın ne kadarının senin yatırdığın, ne kadarının “paranın parayı kazanması” olduğunu canlı gör. Housel’ın mesajı: Buffett’ı Buffett yapan olağanüstü oran değil, onu onlarca yıl kesintisiz işletmesiydi.</p>
+
+  <div class="result">
+    <div class="lab">Toplam birikim</div>
+    <div class="big" id="total">—</div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="chartbox"><svg id="chart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg></div>
+  <div class="legend">
+    <span><i class="dot" style="background:#5B6B86"></i> Yatırdığın para</span>
+    <span><i class="dot" style="background:#C9A878"></i> Bileşik büyüme</span>
+    <span id="lateLeg" style="display:none"><i class="dot" style="background:#C76D6D"></i> 10 yıl geç başlasaydın</span>
+  </div>
+
+  <div class="split">
+    <div><div class="lab">Yatırdığın</div><div class="num" id="contrib">—</div></div>
+    <div><div class="lab">Kazanç (büyüme)</div><div class="num g" id="growth">—</div></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="top"><span class="name">Aylık birikim</span><span class="now" id="vMon">5.000 ₺</span></div>
+    <input type="range" id="mon" min="0" max="50000" step="500" value="5000">
+  </div>
+  <div class="ctrl">
+    <div class="top"><span class="name">Başlangıç sermayesi</span><span class="now" id="vInit">0 ₺</span></div>
+    <input type="range" id="init" min="0" max="500000" step="5000" value="0">
+  </div>
+  <div class="ctrl">
+    <div class="top"><span class="name">Yıllık getiri</span><span class="now" id="vRet">%20</span></div>
+    <input type="range" id="ret" min="0" max="40" step="0.5" value="20">
+  </div>
+  <div class="ctrl">
+    <div class="top"><span class="name">Süre</span><span class="now" id="vYr">20 yıl</span></div>
+    <input type="range" id="yr" min="1" max="45" step="1" value="20">
+  </div>
+
+  <label class="toggle" id="lateT" onclick="toggleLate()"><span class="sw"></span> “10 yıl geç başlasaydım” çizgisini göster</label>
+  <label class="toggle" id="infT" onclick="toggleInf()"><span class="sw"></span> Enflasyondan arındır (bugünkü alım gücü)</label>
+
+  <div class="qabox"><p id="insight"></p></div>
+
+</div><div class="foot">Bileşik Getiri · Davranışsal Finans Eğitimi</div></div>
+
+<script>
+const fmt=n=>{ n=Math.round(n);
+  if(n>=1e9) return (n/1e9).toFixed(n>=1e10?0:1).replace('.',',')+" milyar ₺";
+  if(n>=1e6) return (n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+" milyon ₺";
+  return n.toLocaleString('tr-TR')+" ₺"; };
+let showLate=false, showInf=false;
+
+function series(monthly, init, annual, years, inflation, offsetMonths){
+  // aylık bileşik; reel istenirse hem birikim hem yatırılan tutar
+  // aynı aylık enflasyonla bugünkü paraya çevrilir (her yatırım kendi ayının iskontosuyla)
+  const off=offsetMonths||0;
+  const rm=Math.pow(1+annual,1/12)-1;
+  const im=inflation? Math.pow(1+inflation,1/12)-1 : 0;
+  const d=m=> inflation? Math.pow(1+im, m+off) : 1;
+  const pts=[]; let bal=init, contrib=init/d(0);
+  pts.push({y:0, bal:init/d(0), contrib:contrib});
+  for(let m=1;m<=years*12;m++){
+    bal=bal*(1+rm)+monthly;
+    contrib+=monthly/d(m);
+    if(m%12===0){
+      pts.push({ y:m/12, bal:bal/d(m), contrib:contrib });
+    }
+  }
+  return pts;
+}
+function calc(){
+  const monthly=+mon.value, init=+initEl.value, annual=ret.value/100, years=+yr.value;
+  const inf = showInf? 0.30 : 0; // varsayılan %30 enflasyon senaryosu
+  const main=series(monthly,init,annual,years,inf);
+  const last=main[main.length-1];
+  const contributed=last.contrib;
+  const total=last.bal;
+  const growth=total-contributed;
+
+  document.getElementById('vMon').textContent=fmt0(monthly);
+  document.getElementById('vInit').textContent=fmt0(init);
+  document.getElementById('vRet').textContent="%"+ret.value.replace('.',',');
+  document.getElementById('vYr').textContent=years+" yıl";
+
+  document.getElementById('total').textContent=fmt(total);
+  document.getElementById('contrib').textContent=fmt(contributed);
+  document.getElementById('growth').textContent=fmt(growth);
+  const mult=contributed>0? (total/contributed):0;
+  document.getElementById('sub').innerHTML= showInf
+    ? `Bugünkü alım gücüyle · yatırdığının <b>${mult.toFixed(1).replace('.',',')} katı</b> · büyümenin payı <b>${(growth/total*100||0).toFixed(0)}%</b>`
+    : `Yatırdığının <b>${mult.toFixed(1).replace('.',',')} katı</b> · büyümenin payı <b>${(growth/total*100||0).toFixed(0)}%</b>`;
+
+  let late=null;
+  if(showLate && years>10){
+    late=series(monthly,init,annual,years-10,inf,120); // 10 yıl geç → 10 yıl az süre, sona hizalı
+  }
+  draw(main, late, years);
+  insight(monthly,init,annual,years,total,growth,contributed,late);
+}
+const fmt0=n=> (+n).toLocaleString('tr-TR')+" ₺";
+
+function draw(main, late, years){
+  const W=600,H=220,padL=8,padR=10,padT=14,padB=20;
+  const maxV=Math.max(...main.map(p=>p.bal),1);
+  const xs=y=> padL + (y/years)*(W-padL-padR);
+  const ys=v=> padT + (1-v/maxV)*(H-padT-padB);
+  // alanlar: contrib (alt) ve toplam (üst)
+  let areaTot="M "+xs(0)+" "+ys(0);
+  main.forEach(p=> areaTot+=" L "+xs(p.y)+" "+ys(p.bal));
+  areaTot+=" L "+xs(years)+" "+ys(0)+" Z";
+  let areaCon="M "+xs(0)+" "+ys(0);
+  main.forEach(p=> areaCon+=" L "+xs(p.y)+" "+ys(p.contrib));
+  areaCon+=" L "+xs(years)+" "+ys(0)+" Z";
+  let lineTot="M "+main.map(p=>xs(p.y)+" "+ys(p.bal)).join(" L ");
+  let lateLine="";
+  if(late){
+    // geç başlayan: ilk 10 yıl 0, sonra büyüme — x ekseninde 10. yıldan başlat
+    lateLine="M "+late.map((p,k)=>xs(p.y+10)+" "+ys(p.bal)).join(" L ");
+  }
+  let grid=""; for(let g=1;g<=4;g++){ const v=maxV*g/4; grid+=`<line x1="${padL}" y1="${ys(v)}" x2="${W-padR}" y2="${ys(v)}" stroke="rgba(255,255,255,.06)"/>`; }
+  document.getElementById('chart').innerHTML=`
+    ${grid}
+    <path d="${areaTot}" fill="rgba(201,168,120,.28)"/>
+    <path d="${areaCon}" fill="rgba(91,107,134,.55)"/>
+    <path d="${lineTot}" fill="none" stroke="#C9A878" stroke-width="2.5"/>
+    ${late?`<path d="${lateLine}" fill="none" stroke="#C76D6D" stroke-width="2" stroke-dasharray="5 4"/>`:""}`;
+}
+function insight(monthly,init,annual,years,total,growth,contributed,late){
+  let t="";
+  if(annual===0){ t="Getiri sıfırken para hiç büyümez; biriktirdiğin neyse o kalır. Şimdi getiriyi biraz yükselt ve <b>bileşik etkinin</b> nasıl devreye girdiğini izle."; }
+  else if(showInf && growth<=0){ t="Getirin enflasyonun altında kaldığı için <b>bugünkü alım gücüyle</b> birikimin, yatırdığın paranın gerisinde kalıyor. Reel olarak büyümek için getirinin enflasyonu geçmesi gerekir."; }
+  else if(years>=30 && growth>contributed*2){
+    t=`<b>Zamanın gücü:</b> ${years} yılda birikiminin yalnızca küçük bir kısmını sen yatırdın; gerisini paranın parayı kazanması üretti. Süreyi kısaltırsan bu büyüme dramatik şekilde çöker — Buffett etkisi tam da budur.`;
+  } else if(late){
+    const mainTotal=total; t=`Kesikli kırmızı çizgi: aynı parayı <b>10 yıl geç</b> yatırmaya başlamak. Sadece 10 yıl gecikme, sonu uçurum gibi aşağı çeker. Kaçırılan asıl şey para değil, <b>zaman</b>.`;
+  } else {
+    t=`Şu an birikiminin <b>%${(growth/total*100||0).toFixed(0)}</b>’i büyümeden geliyor. Süreyi uzat ya da erken başla; getiriyi kovalamaktan çok <b>zamanı</b> uzatmak işe yarar.`;
+  }
+  if(showInf) t+=" <br><br>Not: Şu an <b>bugünkü alım gücünü</b> görüyorsun (%30 enflasyon varsayımı). Hem birikim hem de yatırdığın tutar bugünkü paraya çevrildi; böylece kazanç yalnızca enflasyonun üzerindeki reel getiriyi gösterir. Nominal rakam çok daha büyük görünür — işte para yanılsaması: yüksek sayı, mutlaka yüksek zenginlik demek değildir.";
+  document.getElementById('insight').innerHTML=t;
+}
+function toggleLate(){ showLate=!showLate; document.getElementById('lateT').classList.toggle('on',showLate);
+  document.getElementById('lateLeg').style.display=showLate?'inline-flex':'none'; calc(); }
+function toggleInf(){ showInf=!showInf; document.getElementById('infT').classList.toggle('on',showInf); calc(); }
+
+const mon=document.getElementById('mon'), initEl=document.getElementById('init'),
+      ret=document.getElementById('ret'), yr=document.getElementById('yr');
+[mon,initEl,ret,yr].forEach(el=>el.addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
