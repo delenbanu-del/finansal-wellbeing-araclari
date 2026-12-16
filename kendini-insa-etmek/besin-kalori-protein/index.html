@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Besin, Kalori ve Protein Hesaplayıcı · Kendini İnşa Etmek · Banu Delen</title>
+<meta name="description" content="Besin, Kalori ve Protein Hesaplayıcı: Kendini İnşa Etmek serisinin etkileşimli aracı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#15BE53;--kac:#15BE53}
+
+:root{--ink:#0A2540;--mor:#635BFF;--amor:#7A73FF;--cam:#00D4FF;--yes:#15BE53;--kir:#F5476B;--sar:#FFB020;--tur:#FF7A1A;
+ --gri:#697386;--koy:#425466;--ciz:#E3E8EE;--zem:#F6F9FC;--morsoft:#EEEDFF;--teal:#14C8A8}
+html{background:#fff}
+body{background:#fff radial-gradient(circle at 104% -4%,rgba(99,91,255,.07) 0 180px,transparent 181px),
+ radial-gradient(circle at -6% 104%,rgba(0,212,255,.08) 0 200px,transparent 201px) fixed!important}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z-index:50;
+ background:linear-gradient(90deg,#635BFF,#00D4FF,#15BE53,#FFB020,#FF7A1A,#635BFF);background-size:200% 100%;animation:kiestripe 9s linear infinite}
+@keyframes kiestripe{to{background-position:200% 0}}
+.kie-top{max-width:680px;margin:6px auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Manrope',system-ui,sans-serif;position:relative;z-index:2}
+.kie-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0A2540;min-width:0}
+.kie-logo{width:38px;height:38px;flex:none;border-radius:12px;background:#0A2540;display:grid;place-items:center;color:#fff;
+ font-weight:800;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 14px rgba(10,37,64,.18);position:relative}
+.kie-logo::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--kac,#635BFF);border:2px solid #fff}
+.kie-brand small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#697386;font-weight:800;white-space:nowrap}
+.kie-brand b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.kie-all{flex:none;font-size:13px;font-weight:800;color:#4B44D9;text-decoration:none;border:1.5px solid #D9D6FF;background:#fff;
+ border-radius:999px;padding:9px 14px;white-space:nowrap}
+.kie-all:focus-visible,.kie-brand:focus-visible{outline:3px solid #0A2540;outline-offset:2px}
+.kie-foot{max-width:680px;margin:22px auto 0;text-align:center;font-family:'Manrope',system-ui,sans-serif;font-size:12.5px;line-height:1.6;color:#697386;font-weight:600}
+.kie-foot b{color:#0A2540;font-weight:800}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);padding:22px 14px 30px;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.card{background:#fff;border:1px solid var(--ciz);border-radius:20px;padding:30px 26px;box-shadow:0 2px 4px rgba(10,37,64,.04),0 18px 44px rgba(10,37,64,.10)}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ac);font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-weight:800;font-size:31px;line-height:1.12;letter-spacing:-.6px;margin-bottom:10px}
+h1 .ac{color:var(--ac)}
+h1 .thin{display:block;font-weight:600;color:var(--gri);font-size:17px;letter-spacing:0;margin-top:8px}
+.lead{font-size:15px;color:var(--koy);font-weight:500;margin-bottom:22px;line-height:1.6}
+.sec{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800;margin:26px 0 12px}
+.sec::after{content:"";flex:1;height:1px;background:var(--ciz)}
+.sec .n{width:26px;height:26px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field>label,.lab{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--gri);font-weight:500;margin-top:5px;line-height:1.45}
+.inp{width:100%;border:1.5px solid var(--ciz);border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;color:var(--ink);background:var(--zem);outline:none;-moz-appearance:textfield}
+.inp::-webkit-outer-spin-button,.inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp:focus{border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px rgba(99,91,255,.10)}
+textarea.inp{font-weight:600;font-size:15px;resize:vertical;min-height:70px;line-height:1.45}
+.unit{position:relative}.unit .inp{padding-right:58px}.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:13px;color:var(--gri)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;gap:5px;background:var(--zem);border:1px solid var(--ciz);border-radius:14px;padding:5px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;font-weight:700;font-size:14px;color:var(--koy);padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.25}
+.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(10,37,64,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ciz);background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;color:var(--koy);cursor:pointer;line-height:1.25;text-align:left}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--ac);color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(10,37,64,.16);transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ciz);box-shadow:none}
+.btn.sm{display:inline-block;width:auto;padding:11px 16px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1;min-width:140px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{text-align:center;background:var(--zem);border:1px solid var(--ciz);border-radius:18px;padding:22px 18px;margin:4px 0 16px}
+.hero .lab2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.big{font-weight:800;font-size:48px;letter-spacing:-1.2px;line-height:1.05;color:var(--ac);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.big small{font-size:20px;color:var(--gri);font-weight:700;letter-spacing:0}
+.hero p{font-size:14px;color:var(--koy);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:13px 14px 13px 18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--ac))}
+.tile .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.tile .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:12px;color:var(--gri);font-weight:600}
+.bl{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:14px 16px 14px 20px;position:relative;margin-bottom:10px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.bl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c,var(--ac))}
+.bl b{font-weight:800}
+.note{background:var(--morsoft);border:1px solid #D9D6FF;border-radius:14px;padding:15px 17px;font-size:14px;font-weight:500;line-height:1.6;margin-top:12px}
+.note b{color:#4B44D9;font-weight:800}
+.warn{background:#FFF4E5;border:1px solid #FFDCA8;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;color:#7A4A00;margin-top:12px}
+.stack{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--zem);margin:6px 0 10px}
+.stack>div{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;transition:flex-grow .5s;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;font-weight:700;color:var(--koy)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.list{list-style:none}.list li{position:relative;padding:9px 0 9px 24px;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--ciz)}
+.list li:last-child{border-bottom:0}.list li::before{content:"";position:absolute;left:3px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800;padding:8px 6px;border-bottom:1.5px solid var(--ciz)}
+table.t td{padding:10px 6px;border-bottom:1px solid var(--ciz);font-weight:600;font-variant-numeric:tabular-nums}
+table.t td.r,table.t th.r{text-align:right}
+.disc{font-size:12px;color:var(--gri);font-weight:500;margin-top:20px;padding-top:14px;border-top:1px dashed var(--ciz);line-height:1.55}
+.err{color:#C4123A;font-weight:700;font-size:13.5px;margin-top:8px}
+.hidden{display:none!important}
+.fade{animation:kfade .35s ease both}@keyframes kfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--ciz);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 3px 10px rgba(10,37,64,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ac);border:3px solid #fff;cursor:pointer}
+.rg{margin-bottom:18px}.rg .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px}
+.rg .top b{font-size:14px;font-weight:700}.rg .top span{font-size:16px;font-weight:800;color:var(--ac);white-space:nowrap}
+@media(max-width:440px){body{padding:18px 10px 26px}.card{padding:22px 17px;border-radius:18px}h1{font-size:26px}.big{font-size:40px}
+ .row3{grid-template-columns:1fr 1fr}.kie-brand small{font-size:9.5px;letter-spacing:.1em}}
+
+.add{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:end}
+select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#697386 50%),linear-gradient(135deg,#697386 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px;font-size:15.5px}
+.meal{margin-top:6px}
+.it{display:grid;grid-template-columns:1fr auto auto 34px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ciz);font-size:14.5px;font-weight:700}
+.it small{display:block;font-weight:600;font-size:12px;color:var(--gri)}
+.it .k,.it .p{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.it .p{color:#0B7A36}
+.it button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--ciz);background:#fff;cursor:pointer;font-weight:800;color:var(--gri);font-size:16px}
+.empty{color:var(--gri);font-weight:600;font-size:14px;padding:14px 0}
+.cmp100{display:grid;gap:8px;margin-top:6px}
+.cmp100 .r{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;font-size:13.5px;font-weight:700}
+.cmp100 .tr{height:12px;border-radius:7px;background:var(--ciz);overflow:hidden}.cmp100 .tr div{height:100%;background:var(--ac);border-radius:7px}
+.cmp100 .r span:last-child{text-align:right;color:var(--gri)}
+details.ozel{margin-top:12px}details.ozel summary{cursor:pointer;font-weight:800;font-size:14px;color:#4B44D9;list-style:none}details.ozel summary::-webkit-details-marker{display:none}
+@media(max-width:440px){.add{grid-template-columns:1fr 100px}.cmp100 .r{grid-template-columns:104px 1fr 46px}}
+
+</style>
+</head>
+<body>
+<header class="kie-top"><a class="kie-brand" href="../"><span class="kie-logo">BD</span><span><small>Kendini İnşa Etmek</small><b>Banu Delen</b></span></a><a class="kie-all" href="../">Tüm araçlar</a></header>
+
+<main class="wrap"><div class="card">
+  <div class="kicker">Bedeniniz de Bir Sermaye · Hesaplayıcı</div>
+  <h1>Besin, Kalori ve <span class="ac">Protein</span><span class="thin">Aynı kalori, farklı getiri.</span></h1>
+  <p class="lead">Bir öğününüzü besin besin ekleyin; kalori ve proteinin toplamını görün. Kalorinin getirisi: her 100 kaloride kaç gram protein alıyorsunuz?</p>
+
+  <div class="sec"><span class="n">1</span>Besin ekleyin</div>
+  <div class="add">
+    <div class="field" style="margin:0"><label for="bes">Besin</label><select class="inp" id="bes"></select></div>
+    <div class="field" style="margin:0"><label for="mik" id="mikLab">Miktar</label><div class="unit"><input class="inp" id="mik" type="number" min="0" step="1" inputmode="decimal"><span id="birim">g</span></div></div>
+  </div>
+  <div class="hint" id="porsiyon" style="margin:6px 0 10px"></div>
+  <button class="btn" id="ekle">Öğüne Ekle +</button>
+  <details class="ozel"><summary>Listede olmayan bir besin ekleyin ›</summary>
+    <div class="row3" style="margin-top:10px">
+      <div class="field"><label for="oAd">Ad</label><input class="inp" id="oAd" type="text" placeholder="Örneğin protein bar"></div>
+      <div class="field"><label for="oK">Kalori</label><input class="inp" id="oK" type="number" min="0" inputmode="decimal"></div>
+      <div class="field"><label for="oP">Protein (g)</label><input class="inp" id="oP" type="number" min="0" inputmode="decimal"></div>
+    </div>
+    <button class="btn ghost" id="oEkle">Bu besini öğüne ekle</button>
+    <div class="hint" style="margin-top:6px">Paketli ürünlerde etiketteki porsiyon değerlerini yazın.</div>
+  </details>
+
+  <div class="sec"><span class="n">2</span>Öğününüz</div>
+  <div class="meal" id="meal"></div>
+  <div class="tiles" style="margin-top:12px">
+    <div class="tile" style="--c:#FF7A1A"><div class="t">Toplam kalori</div><div class="v" id="tK">0</div></div>
+    <div class="tile" style="--c:#15BE53"><div class="t">Toplam protein</div><div class="v" id="tP">0 g</div></div>
+    <div class="tile" style="--c:#635BFF"><div class="t">100 kalorideki protein</div><div class="v" id="tR">—</div></div>
+  </div>
+  <div class="field"><label for="hedef">Günlük protein hedefiniz (isteğe bağlı)</label><div class="unit"><input class="inp" id="hedef" type="number" min="0" placeholder="örn. 90" inputmode="numeric"><span>g</span></div><div class="hint">Kalori ve Protein İhtiyacı aracındaki rakamınızı yazabilirsiniz.</div></div>
+  <div id="hedefTx" class="bl hidden" style="--c:#15BE53"></div>
+
+  <div class="sec"><span class="n">3</span>Aynı kalorinin getirisi</div>
+  <p class="hint" style="margin:-4px 0 10px">Her besinin 100 kalorisinde kaç gram protein var?</p>
+  <div class="cmp100" id="cmp"></div>
+  <div class="note"><b>Bardaktaki gizli hesap:</b> bir bardak hazır portakal suyu yaklaşık 90, bir kadeh şarap yaklaşık 125, 330 ml kola yaklaşık 140 kalori. İçtiğimiz kaloriler yediklerimiz kadar tok tutmuyor. Önce su.</div>
+  <p class="disc">Değerler yaklaşıktır; pişirme yöntemi ve markaya göre değişir. Etiket bilgisi varsa onu kullanın. Genel bilgilendirme amaçlıdır, tıbbi tavsiye değildir.</p>
+</div></main>
+
+<footer class="kie-foot"><b>Banu Delen</b> · Kendini İnşa Etmek: Para ve Beden<br>Genel bilgilendirme amaçlıdır. Tıbbi tavsiye değildir.</footer>
+<script>
+
+// [ad, kalori, protein, birim("g"|"ml"|"adet"), temel miktar, varsayılan porsiyon, porsiyon notu]
+const FOODS=[
+ ['Tavuk göğsü (pişmiş)',165,31,'g',100,120,'1 porsiyon yaklaşık 120 g'],
+ ['Yumurta',72,6.3,'adet',1,2,'1 orta boy yumurta'],
+ ['Süzme yoğurt (yağsız)',59,10,'g',100,200,'1 kase yaklaşık 200 g'],
+ ['Yoğurt (tam yağlı)',61,3.5,'g',100,150,'1 kase yaklaşık 150 g'],
+ ['Mercimek (pişmiş)',116,9,'g',100,200,'1 porsiyon yaklaşık 200 g'],
+ ['Nohut (pişmiş)',164,8.9,'g',100,150,'1 porsiyon yaklaşık 150 g'],
+ ['Kuru fasulye (pişmiş)',127,8.7,'g',100,200,'1 porsiyon yaklaşık 200 g'],
+ ['Ton balığı (suda)',116,26,'g',100,80,'1 küçük kutu yaklaşık 80 g'],
+ ['Somon (pişmiş)',206,22,'g',100,150,'1 porsiyon yaklaşık 150 g'],
+ ['Kırmızı et (pişmiş, yağsız)',217,26,'g',100,120,'1 porsiyon yaklaşık 120 g'],
+ ['Beyaz peynir',264,14,'g',100,30,'1 dilim yaklaşık 30 g'],
+ ['Lor peyniri',98,11,'g',100,50,'2 yemek kaşığı yaklaşık 50 g'],
+ ['Süt (yarım yağlı)',46,3.4,'ml',100,200,'1 su bardağı 200 ml'],
+ ['Badem',579,21,'g',100,25,'1 avuç yaklaşık 25 g'],
+ ['Ceviz',654,15,'g',100,20,'1 avuç yaklaşık 20 g'],
+ ['Tam buğday ekmeği',247,13,'g',100,30,'1 dilim yaklaşık 30 g'],
+ ['Yulaf',389,17,'g',100,40,'4 yemek kaşığı yaklaşık 40 g'],
+ ['Pirinç (haşlanmış)',130,2.7,'g',100,150,'1 porsiyon yaklaşık 150 g'],
+ ['Makarna (haşlanmış)',158,5.8,'g',100,150,'1 porsiyon yaklaşık 150 g'],
+ ['Muz',89,1.1,'g',100,120,'1 orta boy yaklaşık 120 g'],
+ ['Elma',52,0.3,'g',100,150,'1 orta boy yaklaşık 150 g'],
+ ['Hazır portakal suyu',45,0.7,'ml',100,200,'1 bardak 200 ml, yaklaşık 90 kalori'],
+ ['Şarap',125,0,'adet',1,1,'1 kadeh yaklaşık 125 kalori'],
+ ['Kola',140,0,'adet',1,1,'1 kutu 330 ml yaklaşık 140 kalori']];
+const CMP=['Tavuk göğsü (pişmiş)','Süzme yoğurt (yağsız)','Ton balığı (suda)','Yumurta','Mercimek (pişmiş)','Beyaz peynir','Badem','Tam buğday ekmeği'];
+const $=id=>document.getElementById(id);
+const n0=x=>Math.round(x).toLocaleString('tr-TR'), n1=x=>(Math.round(x*10)/10).toLocaleString('tr-TR');
+let meal=[];try{meal=JSON.parse(localStorage.getItem('kie-ogun')||'[]')}catch(e){}
+$('bes').innerHTML=FOODS.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
+function sel(){const f=FOODS[+$('bes').value];$('birim').textContent=f[3]==='adet'?'adet':f[3];$('mik').value=f[5];$('mik').step=f[3]==='adet'?1:5;$('porsiyon').textContent=f[6]+'.';}
+$('bes').onchange=sel;
+function save(){try{localStorage.setItem('kie-ogun',JSON.stringify(meal))}catch(e){}}
+function draw(){
+  $('meal').innerHTML=meal.length?meal.map((m,i)=>`<div class="it"><span>${m.ad}<small>${m.mt}</small></span><span class="k">${n0(m.k)} kal</span><span class="p">${n1(m.p)} g</span><button data-i="${i}" aria-label="Kaldır">×</button></div>`).join(''):'<div class="empty">Henüz besin eklemediniz. Yukarıdan seçip ekleyin.</div>';
+  $('meal').querySelectorAll('button').forEach(b=>b.onclick=()=>{meal.splice(+b.dataset.i,1);save();draw()});
+  const K=meal.reduce((a,m)=>a+m.k,0),P=meal.reduce((a,m)=>a+m.p,0);
+  $('tK').textContent=n0(K);$('tP').textContent=n1(P)+' g';$('tR').textContent=K>0?n1(P/K*100)+' g':'—';
+  const h=parseFloat(($('hedef').value||'').replace(',','.'));const ht=$('hedefTx');
+  if(h>0&&meal.length){ht.classList.remove('hidden');ht.innerHTML=`Bu öğün günlük protein hedefinizin <b>%${Math.round(P/h*100)}</b>'ini karşılıyor. Pratik bir ölçü: her öğünde avuç içi büyüklüğünde bir protein kaynağı.`}else ht.classList.add('hidden');
+}
+$('ekle').onclick=()=>{const f=FOODS[+$('bes').value];const q=parseFloat(($('mik').value||'0').replace(',','.'));if(!(q>0))return;
+  const k=f[1]*q/f[4],p=f[2]*q/f[4];meal.push({ad:f[0],mt:`${n1(q)} ${f[3]}`,k,p});save();draw()};
+$('oEkle').onclick=()=>{const ad=$('oAd').value.trim()||'Diğer besin',k=parseFloat($('oK').value)||0,p=parseFloat($('oP').value)||0;if(!k&&!p)return;meal.push({ad,mt:'1 porsiyon',k,p});['oAd','oK','oP'].forEach(i=>$(i).value='');save();draw()};
+$('hedef').oninput=draw;
+const mx=Math.max(...CMP.map(a=>{const f=FOODS.find(x=>x[0]===a);return f[2]/f[1]*100}));
+$('cmp').innerHTML=CMP.map(a=>{const f=FOODS.find(x=>x[0]===a);const v=f[2]/f[1]*100;return `<div class="r"><span>${a.replace(/ \(.*\)/,'')}</span><div class="tr"><div style="width:${v/mx*100}%"></div></div><span>${n1(v)} g</span></div>`}).join('');
+sel();draw();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaç Saat Oturuyoruz? · Kendini İnşa Etmek · Banu Delen</title>
+<meta name="description" content="Kaç Saat Oturuyoruz?: Kendini İnşa Etmek serisinin etkileşimli aracı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#FF7A1A;--kac:#FF7A1A}
+
+:root{--ink:#0A2540;--mor:#635BFF;--amor:#7A73FF;--cam:#00D4FF;--yes:#15BE53;--kir:#F5476B;--sar:#FFB020;--tur:#FF7A1A;
+ --gri:#697386;--koy:#425466;--ciz:#E3E8EE;--zem:#F6F9FC;--morsoft:#EEEDFF;--teal:#14C8A8}
+html{background:#fff}
+body{background:#fff radial-gradient(circle at 104% -4%,rgba(99,91,255,.07) 0 180px,transparent 181px),
+ radial-gradient(circle at -6% 104%,rgba(0,212,255,.08) 0 200px,transparent 201px) fixed!important}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z-index:50;
+ background:linear-gradient(90deg,#635BFF,#00D4FF,#15BE53,#FFB020,#FF7A1A,#635BFF);background-size:200% 100%;animation:kiestripe 9s linear infinite}
+@keyframes kiestripe{to{background-position:200% 0}}
+.kie-top{max-width:680px;margin:6px auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Manrope',system-ui,sans-serif;position:relative;z-index:2}
+.kie-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0A2540;min-width:0}
+.kie-logo{width:38px;height:38px;flex:none;border-radius:12px;background:#0A2540;display:grid;place-items:center;color:#fff;
+ font-weight:800;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 14px rgba(10,37,64,.18);position:relative}
+.kie-logo::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--kac,#635BFF);border:2px solid #fff}
+.kie-brand small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#697386;font-weight:800;white-space:nowrap}
+.kie-brand b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.kie-all{flex:none;font-size:13px;font-weight:800;color:#4B44D9;text-decoration:none;border:1.5px solid #D9D6FF;background:#fff;
+ border-radius:999px;padding:9px 14px;white-space:nowrap}
+.kie-all:focus-visible,.kie-brand:focus-visible{outline:3px solid #0A2540;outline-offset:2px}
+.kie-foot{max-width:680px;margin:22px auto 0;text-align:center;font-family:'Manrope',system-ui,sans-serif;font-size:12.5px;line-height:1.6;color:#697386;font-weight:600}
+.kie-foot b{color:#0A2540;font-weight:800}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);padding:22px 14px 30px;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.card{background:#fff;border:1px solid var(--ciz);border-radius:20px;padding:30px 26px;box-shadow:0 2px 4px rgba(10,37,64,.04),0 18px 44px rgba(10,37,64,.10)}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ac);font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-weight:800;font-size:31px;line-height:1.12;letter-spacing:-.6px;margin-bottom:10px}
+h1 .ac{color:var(--ac)}
+h1 .thin{display:block;font-weight:600;color:var(--gri);font-size:17px;letter-spacing:0;margin-top:8px}
+.lead{font-size:15px;color:var(--koy);font-weight:500;margin-bottom:22px;line-height:1.6}
+.sec{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800;margin:26px 0 12px}
+.sec::after{content:"";flex:1;height:1px;background:var(--ciz)}
+.sec .n{width:26px;height:26px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field>label,.lab{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--gri);font-weight:500;margin-top:5px;line-height:1.45}
+.inp{width:100%;border:1.5px solid var(--ciz);border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;color:var(--ink);background:var(--zem);outline:none;-moz-appearance:textfield}
+.inp::-webkit-outer-spin-button,.inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp:focus{border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px rgba(99,91,255,.10)}
+textarea.inp{font-weight:600;font-size:15px;resize:vertical;min-height:70px;line-height:1.45}
+.unit{position:relative}.unit .inp{padding-right:58px}.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:13px;color:var(--gri)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;gap:5px;background:var(--zem);border:1px solid var(--ciz);border-radius:14px;padding:5px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;font-weight:700;font-size:14px;color:var(--koy);padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.25}
+.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(10,37,64,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ciz);background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;color:var(--koy);cursor:pointer;line-height:1.25;text-align:left}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--ac);color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(10,37,64,.16);transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ciz);box-shadow:none}
+.btn.sm{display:inline-block;width:auto;padding:11px 16px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1;min-width:140px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{text-align:center;background:var(--zem);border:1px solid var(--ciz);border-radius:18px;padding:22px 18px;margin:4px 0 16px}
+.hero .lab2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.big{font-weight:800;font-size:48px;letter-spacing:-1.2px;line-height:1.05;color:var(--ac);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.big small{font-size:20px;color:var(--gri);font-weight:700;letter-spacing:0}
+.hero p{font-size:14px;color:var(--koy);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:13px 14px 13px 18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--ac))}
+.tile .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.tile .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:12px;color:var(--gri);font-weight:600}
+.bl{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:14px 16px 14px 20px;position:relative;margin-bottom:10px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.bl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c,var(--ac))}
+.bl b{font-weight:800}
+.note{background:var(--morsoft);border:1px solid #D9D6FF;border-radius:14px;padding:15px 17px;font-size:14px;font-weight:500;line-height:1.6;margin-top:12px}
+.note b{color:#4B44D9;font-weight:800}
+.warn{background:#FFF4E5;border:1px solid #FFDCA8;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;color:#7A4A00;margin-top:12px}
+.stack{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--zem);margin:6px 0 10px}
+.stack>div{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;transition:flex-grow .5s;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;font-weight:700;color:var(--koy)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.list{list-style:none}.list li{position:relative;padding:9px 0 9px 24px;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--ciz)}
+.list li:last-child{border-bottom:0}.list li::before{content:"";position:absolute;left:3px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800;padding:8px 6px;border-bottom:1.5px solid var(--ciz)}
+table.t td{padding:10px 6px;border-bottom:1px solid var(--ciz);font-weight:600;font-variant-numeric:tabular-nums}
+table.t td.r,table.t th.r{text-align:right}
+.disc{font-size:12px;color:var(--gri);font-weight:500;margin-top:20px;padding-top:14px;border-top:1px dashed var(--ciz);line-height:1.55}
+.err{color:#C4123A;font-weight:700;font-size:13.5px;margin-top:8px}
+.hidden{display:none!important}
+.fade{animation:kfade .35s ease both}@keyframes kfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--ciz);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 3px 10px rgba(10,37,64,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ac);border:3px solid #fff;cursor:pointer}
+.rg{margin-bottom:18px}.rg .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px}
+.rg .top b{font-size:14px;font-weight:700}.rg .top span{font-size:16px;font-weight:800;color:var(--ac);white-space:nowrap}
+@media(max-width:440px){body{padding:18px 10px 26px}.card{padding:22px 17px;border-radius:18px}h1{font-size:26px}.big{font-size:40px}
+ .row3{grid-template-columns:1fr 1fr}.kie-brand small{font-size:9.5px;letter-spacing:.1em}}
+
+.sit{display:grid;grid-template-columns:40px 1fr 108px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ciz)}
+.sit .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--zem);border:1px solid var(--ciz)}
+.sit .nm{font-weight:800;font-size:14.5px}.sit .nm small{display:block;font-weight:600;font-size:12px;color:var(--gri)}
+.sit .unit .inp{font-size:16px;padding:10px 46px 10px 12px}
+.clock{display:flex;gap:3px;flex-wrap:wrap;margin:10px 0 6px}
+.clock span{width:calc((100% - 69px)/24);min-width:9px;aspect-ratio:1/2.2;border-radius:4px;background:var(--zem);border:1px solid var(--ciz)}
+.clock span.s{background:var(--ac);border-color:var(--ac)}.clock span.u{background:#C9D3E0;border-color:#C9D3E0}
+.bar2{height:12px;border-radius:8px;background:var(--ciz);overflow:hidden;margin:8px 0 4px}.bar2 div{height:100%;border-radius:8px;background:var(--yes);transition:width .5s}
+
+</style>
+</head>
+<body>
+<header class="kie-top"><a class="kie-brand" href="../"><span class="kie-logo">BD</span><span><small>Kendini İnşa Etmek</small><b>Banu Delen</b></span></a><a class="kie-all" href="../">Tüm araçlar</a></header>
+
+<main class="wrap"><div class="card">
+  <div class="kicker">Bedeniniz de Bir Sermaye · Hesaplayıcı</div>
+  <h1>Kaç Saat <span class="ac">Oturuyoruz?</span><span class="thin">Oturma komisyonunuzu hesaplayın.</span></h1>
+  <p class="lead">Hafta içi sıradan bir gününüzü düşünün. Her bölümde kaç saat oturduğunuzu yazın. Bu rakam bir not değil, bir başlangıç noktası.</p>
+
+  <div class="sec"><span class="n">1</span>Hafta içi bir gün, oturarak</div>
+  <div id="items"></div>
+  <div class="row2" style="margin-top:14px">
+    <div class="field"><label for="uyku">Gece uykusu</label><div class="unit"><input class="inp" id="uyku" type="number" value="7" min="3" max="12" step="0.5" inputmode="decimal"><span>saat</span></div></div>
+    <div class="field"><label for="hs">Hafta sonu günlük oturma</label><div class="unit"><input class="inp" id="hs" type="number" value="8" min="0" max="20" step="0.5" inputmode="decimal"><span>saat</span></div></div>
+  </div>
+  <div class="field"><label for="hareket">Haftalık orta yoğunlukta hareket</label><div class="unit"><input class="inp" id="hareket" type="number" value="60" min="0" max="2000" step="10" inputmode="numeric"><span>dk</span></div><div class="hint">Tempolu yürüyüş gibi; konuşabildiğiniz ama şarkı söyleyemediğiniz tempo.</div></div>
+
+  <div class="sec"><span class="n">2</span>Sonuç</div>
+  <div class="hero">
+    <div class="lab2">Hafta içi günlük oturma süreniz</div>
+    <div class="big" id="gun">—</div>
+    <p id="oran"></p>
+  </div>
+  <div class="clock" id="clock" aria-hidden="true"></div>
+  <div class="legend" style="margin-bottom:16px"><span><i style="background:var(--ac)"></i>Oturarak</span><span><i style="background:#C9D3E0"></i>Uyku</span><span><i style="background:var(--zem);border:1px solid var(--ciz)"></i>Uyanık, ayakta</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="t">Hafta içi 5 gün</div><div class="v" id="hafta">—</div></div>
+    <div class="tile" style="--c:#635BFF"><div class="t">Bir yılda (hafta içi)</div><div class="v" id="yil">—</div></div>
+    <div class="tile" style="--c:#0A2540"><div class="t">Hafta sonu dahil yılda</div><div class="v" id="yilT">—</div></div>
+  </div>
+
+  <div class="sec"><span class="n">3</span>Haftalık hareket hedefi</div>
+  <div class="bl" id="who" style="--c:#15BE53"></div>
+  <div class="bar2"><div id="whoBar"></div></div>
+  <div class="hint" id="whoTxt"></div>
+  <div class="bl" id="lancet" style="--c:#F5476B;margin-top:12px"></div>
+
+  <div class="sec"><span class="n">4</span>Oturmayı bölün</div>
+  <div class="note" id="mola"></div>
+  <ul class="list" style="margin-top:12px">
+    <li>Toplantı bitti mi? Kalkın.</li>
+    <li>Telefon çaldı mı? Ayağa kalkıp konuşun.</li>
+    <li>Su şişesi bitti mi? En uzaktaki sebile yürüyün.</li>
+  </ul>
+  <p class="disc">Bir ay sonra bu araca yeniden girin ve rakamlarınızın nasıl değiştiğine bakın. Kaynaklar: Dünya Sağlık Örgütü fiziksel aktivite önerileri; Ekelund ve ark., The Lancet, 2016. Genel bilgilendirme amaçlıdır, tıbbi tavsiye değildir.</p>
+</div></main>
+
+<footer class="kie-foot"><b>Banu Delen</b> · Kendini İnşa Etmek: Para ve Beden<br>Genel bilgilendirme amaçlıdır. Tıbbi tavsiye değildir.</footer>
+<script>
+
+const ITEMS=[
+ ['kah','☕','Kahvaltı ve sabah','Evde, masada',0.5],
+ ['yol','🚗','Yol','Araba, servis, toplu taşıma',1],
+ ['is','💻','İş ve masa başı','Ekran, toplantılar',7],
+ ['ogle','🥗','Öğle yemeği','Masada ya da yemekhanede',0.5],
+ ['aksam','🍽️','Akşam yemeği','Aile sofrası',0.5],
+ ['ekran','📺','Akşam ekran','Dizi, telefon, bilgisayar',1.5]];
+const WHO_HAFTALIK=150, LANCET_MIN=60, MOLA_DK=20, MOLA_SURE=2;
+const $=id=>document.getElementById(id);
+const f1=x=>(Math.round(x*10)/10).toLocaleString('tr-TR');
+const num=id=>Math.max(0,parseFloat(($(id).value||'0').replace(',','.'))||0);
+$('items').innerHTML=ITEMS.map(x=>`<div class="sit"><div class="ic">${x[1]}</div><div class="nm">${x[2]}<small>${x[3]}</small></div><div class="unit"><input class="inp it" id="${x[0]}" type="number" value="${x[4]}" min="0" max="24" step="0.5" inputmode="decimal"><span>saat</span></div></div>`).join('');
+function calc(){
+  const g=ITEMS.reduce((a,x)=>a+num(x[0]),0), uyku=num('uyku'), uyanik=Math.max(1,24-uyku), hs=num('hs');
+  $('gun').innerHTML=`${f1(g)} <small>saat</small>`;
+  const o=g/uyanik;
+  $('oran').innerHTML= g>uyanik?'Girdiğiniz oturma süresi uyanık saatlerinizden fazla görünüyor; lütfen kontrol edin.':
+    `Uyanık geçirdiğiniz ${f1(uyanik)} saatin ${f1(g)} saati oturarak geçiyor. Oturma komisyonunuz <b>%${Math.round(o*100)}</b>: uyanık her 3 saatin yaklaşık <b>${f1(o*3)}</b> saati.`;
+  const sit=Math.round(g), sl=Math.round(uyku);
+  $('clock').innerHTML=Array.from({length:24},(_,i)=>`<span class="${i<sl?'u':i<sl+sit?'s':''}"></span>`).join('');
+  $('hafta').textContent=f1(g*5)+' saat';$('yil').textContent=Math.round(g*5*52).toLocaleString('tr-TR')+' saat';
+  $('yilT').textContent=Math.round((g*5+hs*2)*52).toLocaleString('tr-TR')+' saat';
+  const h=num('hareket');
+  $('who').innerHTML=`Dünya Sağlık Örgütü haftada en az <b>${WHO_HAFTALIK} dakika</b> orta yoğunlukta hareket öneriyor; bu günde yaklaşık 21 dakika. Tek seferde yapmak zorunda değilsiniz, 10 dakikalık parçalar da sayılır.`;
+  $('whoBar').style.width=Math.min(100,h/WHO_HAFTALIK*100)+'%';
+  $('whoTxt').innerHTML= h>=WHO_HAFTALIK?`Haftalık ${h} dakika ile hedefi karşılıyorsunuz.`:`Haftalık ${h} dakika: hedefe ${WHO_HAFTALIK-h} dakika var (günde yaklaşık ${Math.ceil((WHO_HAFTALIK-h)/7)} dakika).`;
+  $('lancet').innerHTML= g>8 ? `Günde 8 saatten uzun oturuyorsunuz. The Lancet'te yayımlanan ve 1 milyondan fazla kişiyi kapsayan analize göre günde <b>60 ile 75 dakika</b> orta yoğunlukta hareket, uzun oturmanın erken ölüm riskindeki artışı dengeleyebiliyor. Bu, çoğumuz için zor; bu yüzden ikinci yol da gerekiyor: oturmayı bölmek.`
+     : `Günlük oturma süreniz 8 saatin altında. Yine de oturmayı bölmek ve hareketi güne yaymak, enerji ve odak için iyi bir yatırım.`;
+  const masa=num('is'), mola=Math.floor(masa*60/MOLA_DK);
+  $('mola').innerHTML=`Masa başında her <b>${MOLA_DK} dakikada ${MOLA_SURE} dakika</b> kalkarsanız günde <b>${mola} mola</b>, toplam <b>${mola*MOLA_SURE} dakika</b> hareket eder. Bir deneyde her 20 dakikada 2 dakika yürümek, yemek sonrası kan şekeri yükselişini yaklaşık yüzde 24 azalttı.`;
+}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));
+calc();
+
+</script>
+</body>
+</html>

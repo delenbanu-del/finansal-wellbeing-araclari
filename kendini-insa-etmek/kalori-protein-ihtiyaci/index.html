@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalori ve Protein İhtiyacı · Kendini İnşa Etmek · Banu Delen</title>
+<meta name="description" content="Kalori ve Protein İhtiyacı: Kendini İnşa Etmek serisinin etkileşimli aracı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#FF7A1A;--kac:#FF7A1A}
+
+:root{--ink:#0A2540;--mor:#635BFF;--amor:#7A73FF;--cam:#00D4FF;--yes:#15BE53;--kir:#F5476B;--sar:#FFB020;--tur:#FF7A1A;
+ --gri:#697386;--koy:#425466;--ciz:#E3E8EE;--zem:#F6F9FC;--morsoft:#EEEDFF;--teal:#14C8A8}
+html{background:#fff}
+body{background:#fff radial-gradient(circle at 104% -4%,rgba(99,91,255,.07) 0 180px,transparent 181px),
+ radial-gradient(circle at -6% 104%,rgba(0,212,255,.08) 0 200px,transparent 201px) fixed!important}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z-index:50;
+ background:linear-gradient(90deg,#635BFF,#00D4FF,#15BE53,#FFB020,#FF7A1A,#635BFF);background-size:200% 100%;animation:kiestripe 9s linear infinite}
+@keyframes kiestripe{to{background-position:200% 0}}
+.kie-top{max-width:680px;margin:6px auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Manrope',system-ui,sans-serif;position:relative;z-index:2}
+.kie-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0A2540;min-width:0}
+.kie-logo{width:38px;height:38px;flex:none;border-radius:12px;background:#0A2540;display:grid;place-items:center;color:#fff;
+ font-weight:800;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 14px rgba(10,37,64,.18);position:relative}
+.kie-logo::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--kac,#635BFF);border:2px solid #fff}
+.kie-brand small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#697386;font-weight:800;white-space:nowrap}
+.kie-brand b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.kie-all{flex:none;font-size:13px;font-weight:800;color:#4B44D9;text-decoration:none;border:1.5px solid #D9D6FF;background:#fff;
+ border-radius:999px;padding:9px 14px;white-space:nowrap}
+.kie-all:focus-visible,.kie-brand:focus-visible{outline:3px solid #0A2540;outline-offset:2px}
+.kie-foot{max-width:680px;margin:22px auto 0;text-align:center;font-family:'Manrope',system-ui,sans-serif;font-size:12.5px;line-height:1.6;color:#697386;font-weight:600}
+.kie-foot b{color:#0A2540;font-weight:800}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);padding:22px 14px 30px;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.card{background:#fff;border:1px solid var(--ciz);border-radius:20px;padding:30px 26px;box-shadow:0 2px 4px rgba(10,37,64,.04),0 18px 44px rgba(10,37,64,.10)}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ac);font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-weight:800;font-size:31px;line-height:1.12;letter-spacing:-.6px;margin-bottom:10px}
+h1 .ac{color:var(--ac)}
+h1 .thin{display:block;font-weight:600;color:var(--gri);font-size:17px;letter-spacing:0;margin-top:8px}
+.lead{font-size:15px;color:var(--koy);font-weight:500;margin-bottom:22px;line-height:1.6}
+.sec{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800;margin:26px 0 12px}
+.sec::after{content:"";flex:1;height:1px;background:var(--ciz)}
+.sec .n{width:26px;height:26px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field>label,.lab{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--gri);font-weight:500;margin-top:5px;line-height:1.45}
+.inp{width:100%;border:1.5px solid var(--ciz);border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;color:var(--ink);background:var(--zem);outline:none;-moz-appearance:textfield}
+.inp::-webkit-outer-spin-button,.inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp:focus{border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px rgba(99,91,255,.10)}
+textarea.inp{font-weight:600;font-size:15px;resize:vertical;min-height:70px;line-height:1.45}
+.unit{position:relative}.unit .inp{padding-right:58px}.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:13px;color:var(--gri)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;gap:5px;background:var(--zem);border:1px solid var(--ciz);border-radius:14px;padding:5px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;font-weight:700;font-size:14px;color:var(--koy);padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.25}
+.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(10,37,64,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ciz);background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;color:var(--koy);cursor:pointer;line-height:1.25;text-align:left}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--ac);color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(10,37,64,.16);transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ciz);box-shadow:none}
+.btn.sm{display:inline-block;width:auto;padding:11px 16px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1;min-width:140px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{text-align:center;background:var(--zem);border:1px solid var(--ciz);border-radius:18px;padding:22px 18px;margin:4px 0 16px}
+.hero .lab2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.big{font-weight:800;font-size:48px;letter-spacing:-1.2px;line-height:1.05;color:var(--ac);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.big small{font-size:20px;color:var(--gri);font-weight:700;letter-spacing:0}
+.hero p{font-size:14px;color:var(--koy);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:13px 14px 13px 18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--ac))}
+.tile .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.tile .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:12px;color:var(--gri);font-weight:600}
+.bl{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:14px 16px 14px 20px;position:relative;margin-bottom:10px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.bl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c,var(--ac))}
+.bl b{font-weight:800}
+.note{background:var(--morsoft);border:1px solid #D9D6FF;border-radius:14px;padding:15px 17px;font-size:14px;font-weight:500;line-height:1.6;margin-top:12px}
+.note b{color:#4B44D9;font-weight:800}
+.warn{background:#FFF4E5;border:1px solid #FFDCA8;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;color:#7A4A00;margin-top:12px}
+.stack{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--zem);margin:6px 0 10px}
+.stack>div{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;transition:flex-grow .5s;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;font-weight:700;color:var(--koy)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.list{list-style:none}.list li{position:relative;padding:9px 0 9px 24px;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--ciz)}
+.list li:last-child{border-bottom:0}.list li::before{content:"";position:absolute;left:3px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800;padding:8px 6px;border-bottom:1.5px solid var(--ciz)}
+table.t td{padding:10px 6px;border-bottom:1px solid var(--ciz);font-weight:600;font-variant-numeric:tabular-nums}
+table.t td.r,table.t th.r{text-align:right}
+.disc{font-size:12px;color:var(--gri);font-weight:500;margin-top:20px;padding-top:14px;border-top:1px dashed var(--ciz);line-height:1.55}
+.err{color:#C4123A;font-weight:700;font-size:13.5px;margin-top:8px}
+.hidden{display:none!important}
+.fade{animation:kfade .35s ease both}@keyframes kfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--ciz);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 3px 10px rgba(10,37,64,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ac);border:3px solid #fff;cursor:pointer}
+.rg{margin-bottom:18px}.rg .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px}
+.rg .top b{font-size:14px;font-weight:700}.rg .top span{font-size:16px;font-weight:800;color:var(--ac);white-space:nowrap}
+@media(max-width:440px){body{padding:18px 10px 26px}.card{padding:22px 17px;border-radius:18px}h1{font-size:26px}.big{font-size:40px}
+ .row3{grid-template-columns:1fr 1fr}.kie-brand small{font-size:9.5px;letter-spacing:.1em}}
+
+.act{display:grid;gap:8px}
+.act button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--ciz);background:#fff;border-radius:13px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink)}
+.act button small{display:block;font-weight:600;font-size:12.5px;color:var(--gri)}
+.act button em{font-style:normal;font-weight:800;color:var(--gri);font-size:13px;white-space:nowrap}
+.act button.on{border-color:var(--ac);background:#FFF3EA}.act button.on em{color:var(--ac)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
+.three .tile .v{font-size:24px}
+.formula{font-size:13.5px;font-weight:600;color:var(--koy);background:var(--zem);border:1px dashed var(--ciz);border-radius:12px;padding:12px 14px;line-height:1.6}
+@media(max-width:520px){.three{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="kie-top"><a class="kie-brand" href="../"><span class="kie-logo">BD</span><span><small>Kendini İnşa Etmek</small><b>Banu Delen</b></span></a><a class="kie-all" href="../">Tüm araçlar</a></header>
+
+<main class="wrap"><div class="card">
+  <div class="kicker">Bedeniniz de Bir Sermaye · Hesaplayıcı</div>
+  <h1>Kalori ve <span class="ac">Protein</span> İhtiyacı<span class="thin">Bedeninizin sabit giderini ve günlük bütçesini bulun.</span></h1>
+  <p class="lead">Bazal metabolizma, bedenimizin sabit gideri: hiç hareket etmesek bile kalbin, beynin, nefesin enerji maliyeti. Bilgilerinizi girin, üç rakamınızı not edin.</p>
+
+  <div class="field"><label>Cinsiyet</label><div class="seg" id="cins"><button data-c="k" class="on">Kadın</button><button data-c="e">Erkek</button></div></div>
+  <div class="row3">
+    <div class="field"><label for="yas">Yaş</label><div class="unit"><input class="inp" id="yas" type="number" value="45" min="18" max="90" inputmode="numeric"><span>yaş</span></div></div>
+    <div class="field"><label for="boy">Boy</label><div class="unit"><input class="inp" id="boy" type="number" value="165" min="120" max="220" inputmode="numeric"><span>cm</span></div></div>
+    <div class="field"><label for="kilo">Kilo</label><div class="unit"><input class="inp" id="kilo" type="number" value="65" min="30" max="250" step="0.5" inputmode="decimal"><span>kg</span></div></div>
+  </div>
+  <div class="field"><label>Hareket düzeyiniz</label><div class="act" id="act"></div>
+    <div class="hint">Çoğumuz kendimizi olduğumuzdan daha aktif sanıyoruz. Emin değilseniz düşük katsayıyla başlayın.</div></div>
+  <div class="field"><label>Düzenli egzersiz (direnç ya da kondisyon) yapıyor musunuz?</label><div class="seg" id="egz"><button data-e="0" class="on">Hayır</button><button data-e="1">Evet, haftada 2 gün ve üzeri</button></div></div>
+
+  <div class="sec"><span class="n">✓</span>Üç rakamınız</div>
+  <div class="three">
+    <div class="tile" style="--c:#635BFF"><div class="t">Bazal metabolizma</div><div class="v" id="bmr">—</div><div class="s">kalori / gün · sabit gider</div></div>
+    <div class="tile" style="--c:#FF7A1A"><div class="t">Günlük enerji ihtiyacı</div><div class="v" id="tdee">—</div><div class="s">kalori / gün · bütçe</div></div>
+    <div class="tile" style="--c:#15BE53"><div class="t">Protein ihtiyacı</div><div class="v" id="pro">—</div><div class="s" id="proS">gram / gün</div></div>
+  </div>
+  <div class="formula" id="form"></div>
+  <div class="bl" id="acik" style="--c:#FFB020;margin-top:14px"></div>
+  <div class="note">Bu hesap bir tahmin, laboratuvar ölçümü değil. Bulduğunuz rakamla 2 ile 3 hafta yaşayın. Tartıya ve bel çevrenize haftada bir, aynı saatte bakın. Rakamlar sabit kalıyorsa ihtiyacınızı doğru bulmuşsunuz; değişiyorsa hesabı küçük adımlarla düzeltin. Tıpkı bütçeyi ay sonunda gerçekleşenle karşılaştırmak gibi.</div>
+  <p class="disc">Bazal metabolizma Mifflin–St Jeor formülüyle hesaplanır. Protein aralığı: düzenli egzersiz yapanlar için Uluslararası Spor Beslenmesi Derneği (ISSN) önerisi olan kilo başına 1,4–2,0 gram; egzersiz yapmayan yetişkinler için genel öneri olan kilo başına en az 0,8 gram. Hamilelik, emzirme, böbrek hastalığı gibi durumlarda bir sağlık profesyoneline danışın. Genel bilgilendirme amaçlıdır, tıbbi tavsiye değildir.</p>
+</div></main>
+
+<footer class="kie-foot"><b>Banu Delen</b> · Kendini İnşa Etmek: Para ve Beden<br>Genel bilgilendirme amaçlıdır. Tıbbi tavsiye değildir.</footer>
+<script>
+
+const ACT=[[1.2,'Hareketsiz','Masa başı, planlı egzersiz yok'],[1.375,'Hafif hareketli','Haftada 1–3 gün yürüyüş ya da egzersiz'],[1.55,'Orta hareketli','Haftada 3–5 gün egzersiz'],[1.725,'Çok hareketli','Haftada 6–7 gün yoğun egzersiz'],[1.9,'Ağır fiziksel iş','Bedenen çalışma ve günlük antrenman']];
+const PRO_MIN=0.8, PRO_EGZ=[1.4,2.0], ACIK=[300,500];
+let C='k',A=0,E=0;const $=id=>document.getElementById(id);
+const n=x=>Math.round(x).toLocaleString('tr-TR');const num=id=>parseFloat(($(id).value||'0').replace(',','.'))||0;
+$('act').innerHTML=ACT.map((a,i)=>`<button data-i="${i}" class="${i===0?'on':''}"><span>${a[1]}<small>${a[2]}</small></span><em>× ${a[0].toLocaleString('tr-TR')}</em></button>`).join('');
+$('act').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('act').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));A=+b.dataset.i;calc()});
+$('cins').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('cins').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));C=b.dataset.c;calc()});
+$('egz').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('egz').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));E=+b.dataset.e;calc()});
+function calc(){
+  const y=num('yas'),b=num('boy'),k=num('kilo');
+  if(!(y>0&&b>0&&k>0))return;
+  const sab=C==='k'?-161:5, bmr=10*k+6.25*b-5*y+sab, f=ACT[A][0], tdee=bmr*f;
+  $('bmr').textContent=n(bmr);$('tdee').textContent=n(tdee);
+  if(E){$('pro').textContent=`${n(k*PRO_EGZ[0])}–${n(k*PRO_EGZ[1])}`;$('proS').textContent='gram / gün · kilo başına 1,4–2,0 g';}
+  else{$('pro').textContent=`${n(k*PRO_MIN)}+`;$('proS').textContent='gram / gün · kilo başına en az 0,8 g';}
+  $('form').innerHTML=`<b>Hesap:</b> (10 × ${k.toLocaleString('tr-TR')} kg) + (6,25 × ${b} cm) − (5 × ${y} yaş) ${C==='k'?'− 161':'+ 5'} = <b>${n(bmr)} kalori</b>. Hareket katsayısı ${f.toLocaleString('tr-TR')} ile günlük ihtiyaç <b>${n(tdee)} kalori</b>.`;
+  $('acik').innerHTML=`<b>Kilo vermek isterseniz:</b> günde ${ACIK[0]} ile ${ACIK[1]} kalorilik bir açık çoğu kişi için sürdürülebilir; yani günde yaklaşık <b>${n(tdee-ACIK[1])}–${n(tdee-ACIK[0])} kalori</b>. Yeterli protein, direnç antrenmanı ve küçük bir açık birlikte çalışır; aşırı açık kas kaybını artırır.`;
+}
+['yas','boy','kilo'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+
+</script>
+</body>
+</html>

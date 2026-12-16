@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hareket Alışkanlığı Tasarla · Kendini İnşa Etmek · Banu Delen</title>
+<meta name="description" content="Hareket Alışkanlığı Tasarla: Kendini İnşa Etmek serisinin etkileşimli aracı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#15BE53;--kac:#15BE53}
+
+:root{--ink:#0A2540;--mor:#635BFF;--amor:#7A73FF;--cam:#00D4FF;--yes:#15BE53;--kir:#F5476B;--sar:#FFB020;--tur:#FF7A1A;
+ --gri:#697386;--koy:#425466;--ciz:#E3E8EE;--zem:#F6F9FC;--morsoft:#EEEDFF;--teal:#14C8A8}
+html{background:#fff}
+body{background:#fff radial-gradient(circle at 104% -4%,rgba(99,91,255,.07) 0 180px,transparent 181px),
+ radial-gradient(circle at -6% 104%,rgba(0,212,255,.08) 0 200px,transparent 201px) fixed!important}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;z-index:50;
+ background:linear-gradient(90deg,#635BFF,#00D4FF,#15BE53,#FFB020,#FF7A1A,#635BFF);background-size:200% 100%;animation:kiestripe 9s linear infinite}
+@keyframes kiestripe{to{background-position:200% 0}}
+.kie-top{max-width:680px;margin:6px auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Manrope',system-ui,sans-serif;position:relative;z-index:2}
+.kie-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0A2540;min-width:0}
+.kie-logo{width:38px;height:38px;flex:none;border-radius:12px;background:#0A2540;display:grid;place-items:center;color:#fff;
+ font-weight:800;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 14px rgba(10,37,64,.18);position:relative}
+.kie-logo::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--kac,#635BFF);border:2px solid #fff}
+.kie-brand small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#697386;font-weight:800;white-space:nowrap}
+.kie-brand b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.kie-all{flex:none;font-size:13px;font-weight:800;color:#4B44D9;text-decoration:none;border:1.5px solid #D9D6FF;background:#fff;
+ border-radius:999px;padding:9px 14px;white-space:nowrap}
+.kie-all:focus-visible,.kie-brand:focus-visible{outline:3px solid #0A2540;outline-offset:2px}
+.kie-foot{max-width:680px;margin:22px auto 0;text-align:center;font-family:'Manrope',system-ui,sans-serif;font-size:12.5px;line-height:1.6;color:#697386;font-weight:600}
+.kie-foot b{color:#0A2540;font-weight:800}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);padding:22px 14px 30px;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.card{background:#fff;border:1px solid var(--ciz);border-radius:20px;padding:30px 26px;box-shadow:0 2px 4px rgba(10,37,64,.04),0 18px 44px rgba(10,37,64,.10)}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ac);font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-weight:800;font-size:31px;line-height:1.12;letter-spacing:-.6px;margin-bottom:10px}
+h1 .ac{color:var(--ac)}
+h1 .thin{display:block;font-weight:600;color:var(--gri);font-size:17px;letter-spacing:0;margin-top:8px}
+.lead{font-size:15px;color:var(--koy);font-weight:500;margin-bottom:22px;line-height:1.6}
+.sec{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800;margin:26px 0 12px}
+.sec::after{content:"";flex:1;height:1px;background:var(--ciz)}
+.sec .n{width:26px;height:26px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field>label,.lab{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--gri);font-weight:500;margin-top:5px;line-height:1.45}
+.inp{width:100%;border:1.5px solid var(--ciz);border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;color:var(--ink);background:var(--zem);outline:none;-moz-appearance:textfield}
+.inp::-webkit-outer-spin-button,.inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp:focus{border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px rgba(99,91,255,.10)}
+textarea.inp{font-weight:600;font-size:15px;resize:vertical;min-height:70px;line-height:1.45}
+.unit{position:relative}.unit .inp{padding-right:58px}.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:13px;color:var(--gri)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;gap:5px;background:var(--zem);border:1px solid var(--ciz);border-radius:14px;padding:5px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;font-weight:700;font-size:14px;color:var(--koy);padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.25}
+.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(10,37,64,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ciz);background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;color:var(--koy);cursor:pointer;line-height:1.25;text-align:left}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--ac);color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(10,37,64,.16);transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ciz);box-shadow:none}
+.btn.sm{display:inline-block;width:auto;padding:11px 16px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1;min-width:140px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{text-align:center;background:var(--zem);border:1px solid var(--ciz);border-radius:18px;padding:22px 18px;margin:4px 0 16px}
+.hero .lab2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.big{font-weight:800;font-size:48px;letter-spacing:-1.2px;line-height:1.05;color:var(--ac);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.big small{font-size:20px;color:var(--gri);font-weight:700;letter-spacing:0}
+.hero p{font-size:14px;color:var(--koy);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:13px 14px 13px 18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--ac))}
+.tile .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800}
+.tile .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:12px;color:var(--gri);font-weight:600}
+.bl{background:#fff;border:1px solid var(--ciz);border-radius:14px;padding:14px 16px 14px 20px;position:relative;margin-bottom:10px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.bl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c,var(--ac))}
+.bl b{font-weight:800}
+.note{background:var(--morsoft);border:1px solid #D9D6FF;border-radius:14px;padding:15px 17px;font-size:14px;font-weight:500;line-height:1.6;margin-top:12px}
+.note b{color:#4B44D9;font-weight:800}
+.warn{background:#FFF4E5;border:1px solid #FFDCA8;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;color:#7A4A00;margin-top:12px}
+.stack{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--zem);margin:6px 0 10px}
+.stack>div{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;transition:flex-grow .5s;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;font-weight:700;color:var(--koy)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.list{list-style:none}.list li{position:relative;padding:9px 0 9px 24px;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--ciz)}
+.list li:last-child{border-bottom:0}.list li::before{content:"";position:absolute;left:3px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);font-weight:800;padding:8px 6px;border-bottom:1.5px solid var(--ciz)}
+table.t td{padding:10px 6px;border-bottom:1px solid var(--ciz);font-weight:600;font-variant-numeric:tabular-nums}
+table.t td.r,table.t th.r{text-align:right}
+.disc{font-size:12px;color:var(--gri);font-weight:500;margin-top:20px;padding-top:14px;border-top:1px dashed var(--ciz);line-height:1.55}
+.err{color:#C4123A;font-weight:700;font-size:13.5px;margin-top:8px}
+.hidden{display:none!important}
+.fade{animation:kfade .35s ease both}@keyframes kfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--ciz);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 3px 10px rgba(10,37,64,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ac);border:3px solid #fff;cursor:pointer}
+.rg{margin-bottom:18px}.rg .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px}
+.rg .top b{font-size:14px;font-weight:700}.rg .top span{font-size:16px;font-weight:800;color:var(--ac);white-space:nowrap}
+@media(max-width:440px){body{padding:18px 10px 26px}.card{padding:22px 17px;border-radius:18px}h1{font-size:26px}.big{font-size:40px}
+ .row3{grid-template-columns:1fr 1fr}.kie-brand small{font-size:9.5px;letter-spacing:.1em}}
+
+.law{border:1px solid var(--ciz);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;position:relative}
+.law .h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.law .h .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;color:#fff;background:var(--c)}
+.law .h b{font-weight:800;font-size:16px}.law .h small{display:block;font-weight:600;font-size:12.5px;color:var(--gri)}
+.law .chip.on{background:var(--c);border-color:var(--c)}
+.plan{background:linear-gradient(135deg,#E7F9EE,#EEEDFF);border:1px solid #CBEFD9;border-radius:20px;padding:22px 20px}
+.plan .s{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:12px}
+.plan .s em{font-style:normal;color:#0B7A36}
+.plan ul{list-style:none}.plan li{font-size:14.5px;font-weight:600;padding:6px 0;color:var(--koy)}.plan li b{color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
+.cal button{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--ciz);background:#fff;font-weight:800;font-size:12px;color:var(--gri);cursor:pointer;padding:0}
+.cal button.on{background:var(--yes);border-color:var(--yes);color:#fff}
+.streak{display:flex;gap:16px;margin-top:10px;font-weight:700;font-size:14px}.streak b{font-size:20px;color:var(--ac);font-weight:800}
+@media(max-width:440px){.cal{grid-template-columns:repeat(6,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="kie-top"><a class="kie-brand" href="../"><span class="kie-logo">BD</span><span><small>Kendini İnşa Etmek</small><b>Banu Delen</b></span></a><a class="kie-all" href="../">Tüm araçlar</a></header>
+
+<main class="wrap"><div class="card">
+  <div class="kicker">Bedeniniz de Bir Sermaye · Alışkanlık</div>
+  <h1>Hareket Alışkanlığı <span class="ac">Tasarla</span><span class="thin">İrade değil, tasarım.</span></h1>
+  <p class="lead">Yeni hareketi zaten yaptığınız bir şeyin arkasına bağlayın, sonra dört yasayla destekleyin: görünür kıl, cazip kıl, kolaylaştır, ödüllendir.</p>
+
+  <div class="sec"><span class="n">1</span>Bağlayacağınız mevcut alışkanlık</div>
+  <div class="chips" id="capC"></div>
+  <div class="field" style="margin-top:10px"><label for="cap">… sonra</label><input class="inp" id="cap" type="text" placeholder="Sabah kahvemi koyduktan"></div>
+
+  <div class="sec"><span class="n">2</span>Yeni hareket</div>
+  <div class="chips" id="harC"></div>
+  <div class="field" style="margin-top:10px"><label for="har">… yapacağım</label><input class="inp" id="har" type="text" placeholder="10 kez sandalyeden kalkıp oturacağım"></div>
+
+  <div class="sec"><span class="n">3</span>Dört yasa</div>
+  <div id="laws"></div>
+
+  <div class="sec"><span class="n">✓</span>Alışkanlık planınız</div>
+  <div class="plan" id="plan"></div>
+  <div class="btns"><button class="btn ghost" id="kopya">Planı kopyala</button></div>
+
+  <div class="sec">30 günlük takip takvimi</div>
+  <p class="hint" style="margin-top:-4px">Her tamamlanan günü işaretleyin. Zinciri kırmamaya çalışın; ödül anında gelmeli.</p>
+  <div class="cal" id="cal"></div>
+  <div class="streak"><span>Tamamlanan: <b id="sTop">0</b></span><span>Üst üste: <b id="sSeri">0</b></span></div>
+
+  <div class="sec">Tersine çalıştırın</div>
+  <div class="bl" style="--c:#F5476B">Bırakmak istediğiniz bir alışkanlık varsa onu <b>görünmez</b> kılın (telefonu yatak odasının dışında şarj edin), <b>cazibesini</b> azaltın, <b>zorlaştırın</b> (atıştırmalıkları göz önünden kaldırın) ve <b>tatmin edici olmaktan</b> çıkarın (bir arkadaşınızla birbirinize hesap verin).</div>
+  <p class="disc">Bilgileriniz yalnızca bu cihazda saklanır. Genel bilgilendirme amaçlıdır, tıbbi tavsiye değildir.</p>
+</div></main>
+
+<footer class="kie-foot"><b>Banu Delen</b> · Kendini İnşa Etmek: Para ve Beden<br>Genel bilgilendirme amaçlıdır. Tıbbi tavsiye değildir.</footer>
+<script>
+
+const CAP=['Sabah kahvemi koyduktan','Bilgisayarımı kapattıktan','Öğle yemeğinden','Her toplantıdan','Eve girdikten','Dişlerimi fırçaladıktan'];
+const HAR=['10 kez sandalyeden kalkıp oturacağım','10 dakika yürüyeceğim','2 dakika esneyeceğim','merdivenle çıkacağım','direnç bandıyla 3 set yapacağım','2 dakika yürüyeceğim'];
+const LAWS=[
+ ['gor','👀','Görünür kıl','Hatırlatıcıyı çevreye koyun','#635BFF',['Spor ayakkabılarını kapının önüne koyarım','Su şişesini masama bırakırım','Direnç bandını göz önünde tutarım','Takvimime yazarım']],
+ ['caz','✨','Cazip kıl','Sevdiğiniz bir şeyle eşleştirin','#FF7A1A',['Yürürken podcast dinlerim','Bir arkadaşımla birlikte yaparım','Sevdiğim diziyi yalnızca pedal çevirirken izlerim','Sevdiğim müziği açarım']],
+ ['kol','🪶','Kolaylaştır','Sürtünmeyi azaltın, 2 dakika kuralı','#00A8CC',['Spor çantamı akşamdan hazırlarım','Yürüyüş rotamı önceden belirlerim','Yalnızca ayakkabımı giymeyi hedeflerim','Bandı kolay ulaşılır yerde tutarım']],
+ ['odul','🏆','Ödüllendir','Ödül anında gelmeli','#15BE53',['Takvime bir işaret koyarım','Sonrasında sevdiğim kahveyi içerim','Bir arkadaşıma haber veririm','Haftayı tamamlayınca kendime küçük bir ödül veririm']]];
+const $=id=>document.getElementById(id);
+const KEY='kie-aliskanlik';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+S.cal=S.cal||Array(30).fill(0);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function chips(id,arr,inp){$(id).innerHTML=arr.map(t=>`<button class="chip">${t}</button>`).join('');
+  $(id).querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$(inp).value=b.textContent;$(id).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));upd()})}
+chips('capC',CAP,'cap');chips('harC',HAR,'har');
+$('laws').innerHTML=LAWS.map(l=>`<div class="law" style="--c:${l[4]}"><div class="h"><span class="ic">${l[1]}</span><span><b>${l[2]}</b><small>${l[3]}</small></span></div>
+  <div class="chips" id="c_${l[0]}">${l[5].map(t=>`<button class="chip">${t}</button>`).join('')}</div>
+  <input class="inp" id="${l[0]}" type="text" placeholder="Kendi fikrim" style="margin-top:10px;font-size:15px"></div>`).join('');
+LAWS.forEach(l=>{$('c_'+l[0]).querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$(l[0]).value=b.textContent;$('c_'+l[0]).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));upd()})});
+const IDS=['cap','har'].concat(LAWS.map(l=>l[0]));
+IDS.forEach(id=>{if(S[id])$(id).value=S[id];$(id).addEventListener('input',upd)});
+function upd(){
+  IDS.forEach(id=>S[id]=$(id).value.trim());save();
+  const cap=S.cap||'Sabah kahvemi koyduktan',har=S.har||'10 kez sandalyeden kalkıp oturacağım';
+  const rows=LAWS.map(l=>S[l[0]]?`<li>${l[1]} <b>${l[2]}:</b> ${S[l[0]]}</li>`:'').join('');
+  $('plan').innerHTML=`<div class="s">${cap} sonra <em>${har}</em>.</div><ul>${rows||'<li>Dört yasadan seçimlerinizi yaptıkça burada görünecek.</li>'}</ul>`;
+}
+function cal(){$('cal').innerHTML=S.cal.map((v,i)=>`<button class="${v?'on':''}" data-i="${i}" aria-label="${i+1}. gün">${v?'✓':i+1}</button>`).join('');
+  $('cal').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.cal[i]=S.cal[i]?0:1;save();cal()});
+  const top=S.cal.reduce((a,b)=>a+b,0);let seri=0,cur=0;S.cal.forEach(v=>{cur=v?cur+1:0;seri=Math.max(seri,cur)});
+  $('sTop').textContent=top+' / 30';$('sSeri').textContent=seri+' gün';}
+$('kopya').onclick=async()=>{try{await navigator.clipboard.writeText($('plan').innerText);$('kopya').textContent='Kopyalandı ✓'}catch(e){$('kopya').textContent='Kopyalanamadı'}setTimeout(()=>$('kopya').textContent='Planı kopyala',1800)};
+upd();cal();
+
+</script>
+</body>
+</html>
