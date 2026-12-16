@@ -194,7 +194,7 @@ function calc(){
   $('lancet').innerHTML= g>8 ? `Günde 8 saatten uzun oturuyorsunuz. The Lancet'te yayımlanan ve 1 milyondan fazla kişiyi kapsayan analize göre günde <b>60 ile 75 dakika</b> orta yoğunlukta hareket, uzun oturmanın erken ölüm riskindeki artışı dengeleyebiliyor. Bu, çoğumuz için zor; bu yüzden ikinci yol da gerekiyor: oturmayı bölmek.`
      : `Günlük oturma süreniz 8 saatin altında. Yine de oturmayı bölmek ve hareketi güne yaymak, enerji ve odak için iyi bir yatırım.`;
   const masa=num('is'), mola=Math.floor(masa*60/MOLA_DK);
-  $('mola').innerHTML=`Masa başında her <b>${MOLA_DK} dakikada ${MOLA_SURE} dakika</b> kalkarsanız günde <b>${mola} mola</b>, toplam <b>${mola*MOLA_SURE} dakika</b> hareket eder. Bir deneyde her 20 dakikada 2 dakika yürümek, yemek sonrası kan şekeri yükselişini yaklaşık yüzde 24 azalttı.`;
+  $('mola').innerHTML=`Masa başında her <b>${MOLA_DK} dakikada ${MOLA_SURE} dakika</b> kalkarsanız günde <b>${mola} mola</b>, toplam <b>${mola*MOLA_SURE} dakika</b> hareket etmiş olursunuz. Bir deneyde her 20 dakikada 2 dakika yürümek, yemek sonrası kan şekeri yükselişini yaklaşık yüzde 24 azalttı.`;
 }
 document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));
 calc();

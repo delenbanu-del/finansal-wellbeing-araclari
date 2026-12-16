@@ -166,7 +166,9 @@ function calc(){
   if(E){$('pro').textContent=`${n(k*PRO_EGZ[0])}–${n(k*PRO_EGZ[1])}`;$('proS').textContent='gram / gün · kilo başına 1,4–2,0 g';}
   else{$('pro').textContent=`${n(k*PRO_MIN)}+`;$('proS').textContent='gram / gün · kilo başına en az 0,8 g';}
   $('form').innerHTML=`<b>Hesap:</b> (10 × ${k.toLocaleString('tr-TR')} kg) + (6,25 × ${b} cm) − (5 × ${y} yaş) ${C==='k'?'− 161':'+ 5'} = <b>${n(bmr)} kalori</b>. Hareket katsayısı ${f.toLocaleString('tr-TR')} ile günlük ihtiyaç <b>${n(tdee)} kalori</b>.`;
-  $('acik').innerHTML=`<b>Kilo vermek isterseniz:</b> günde ${ACIK[0]} ile ${ACIK[1]} kalorilik bir açık çoğu kişi için sürdürülebilir; yani günde yaklaşık <b>${n(tdee-ACIK[1])}–${n(tdee-ACIK[0])} kalori</b>. Yeterli protein, direnç antrenmanı ve küçük bir açık birlikte çalışır; aşırı açık kas kaybını artırır.`;
+  const lo=Math.max(bmr,tdee-ACIK[1]), hi=tdee-ACIK[0];
+  $('acik').innerHTML= hi<=bmr+50 ? `<b>Kilo vermek isterseniz:</b> günlük ihtiyacınız bazal metabolizmanıza çok yakın. Açığı yemeği azaltarak değil, hareketi artırarak yaratmak daha güvenli; bazal metabolizmanızın altına inmeyin. Yeterli protein ve direnç antrenmanı kas sermayenizi korur.`
+   : `<b>Kilo vermek isterseniz:</b> günde ${ACIK[0]} ile ${ACIK[1]} kalorilik bir açık çoğu kişi için sürdürülebilir; yani günde yaklaşık <b>${n(lo)}–${n(hi)} kalori</b>. Bazal metabolizmanızın (${n(bmr)}) altına inmeyin. Yeterli protein, direnç antrenmanı ve küçük bir açık birlikte çalışır; aşırı açık kas kaybını artırır.`;
 }
 ['yas','boy','kilo'].forEach(id=>$(id).addEventListener('input',calc));
 calc();

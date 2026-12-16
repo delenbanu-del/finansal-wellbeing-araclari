@@ -130,7 +130,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   </div>
   <div class="row2">
     <div class="field"><label for="yil">Sistemde kaç yıldır?</label><div class="unit"><input class="inp" id="yil" type="number" value="0" min="0" max="50" inputmode="numeric"><span>yıl</span></div></div>
-    <div class="field"><label for="getiri">Yıllık getiri varsayımı</label><div class="unit"><input class="inp" id="getiri" type="number" value="25" min="0" max="80" step="1" inputmode="decimal"><span>%</span></div><div class="hint">Tahmindir, garanti değildir.</div></div>
+    <div class="field"><label for="getiri">Yıllık getiri varsayımı</label><div class="unit"><input class="inp" id="getiri" type="number" value="12.7" min="0" max="80" step="0.1" inputmode="decimal"><span>%</span></div><div class="hint">Derste örnek: aylık %1, yani yıllık yaklaşık %12,7. Tahmindir, garanti değildir.</div></div>
   </div>
 
   <div class="sec"><span class="n">1</span>Bu yılın devlet katkısı</div>
@@ -148,7 +148,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="bl" id="hkTxt"></div>
 
   <div class="sec"><span class="n">3</span>Birikim tahmini</div>
-  <p class="hint" style="margin:-4px 0 12px">Yalnızca bundan sonraki katkılarınız hesaplanır; bugünkü birikiminiz eklenmez.</p>
+  <p class="hint" style="margin:-4px 0 12px">Yalnızca bundan sonraki katkılarınız hesaplanır; bugünkü birikiminiz eklenmez. Tutarlar nominal TL'dir, enflasyondan arındırılmamıştır.</p>
   <div class="rg"><div class="top"><b>Kaç yıl daha devam edeceksiniz?</b><span id="vSure">—</span></div><input type="range" id="sure" min="1" max="45" value="21"></div>
   <div class="hero">
     <div class="lab2" id="hLab">—</div>
@@ -200,7 +200,7 @@ function calc(){
     const hedefYil=Math.max(EMEKLI_YIL-yil,EMEKLI_YAS-yas,0);
     nxt=` Katkının tamamını hak etmeniz için <b>${hedefYil} yıl</b> daha sistemde kalmanız gerekir (${yas+hedefYil} yaşında).`;
   }
-  $('hkTxt').innerHTML=`Bugün sistemden çıksaydınız devlet katkısının <b>%${Math.round(now*100)}</b>'ini alırdınız; <b>%${Math.round((1-now)*100)}</b>'i geri giderdi.`+nxt;
+  $('hkTxt').innerHTML=`Bugün sistemden çıksaydınız devlet katkısında size kalan pay <b>yüzde ${Math.round(now*100)}</b>, geri giden pay <b>yüzde ${Math.round((1-now)*100)}</b> olurdu.`+nxt;
   // projeksiyon
   const S=+$('sure').value; $('vSure').textContent=S+' yıl';
   const yilSon=yil+S, yasSon=yas+S;

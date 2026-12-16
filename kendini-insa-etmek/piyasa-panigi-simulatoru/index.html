@@ -133,7 +133,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .log{list-style:none;margin-top:6px}
 .log li{font-size:13.5px;font-weight:600;color:var(--koy);padding:7px 0;border-bottom:1px dashed var(--ciz)}
 .log li:last-child{border-bottom:0}
-@media(max-width:440px){.vals{grid-template-columns:1fr 1fr}.vals .tile:last-child{grid-column:1/-1}}
+@media(max-width:520px){.vals .tile{padding:11px 10px 11px 15px}.vals .tile .v{font-size:15.5px}.vals .tile .t{font-size:10px}}
 
 </style>
 </head>
@@ -145,7 +145,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <h1>Piyasa <span class="ac">Paniği</span> Simülatörü<span class="thin">Düşüş anında kararı hangi sisteminiz veriyor?</span></h1>
 
   <div id="intro">
-    <p class="lead">Hesabınızda <b>100.000 TL</b> yatırım ve kenarda <b>20.000 TL</b> nakit var. Önümüzdeki 12 ayda piyasa sert bir düşüş ve toparlanma yaşayacak. Dört kez karar vereceksiniz: satmak, beklemek ya da eklemek. Sonunda kararlarınızı hiç dokunmayan bir yatırımcıyla karşılaştıracağız.</p>
+    <p class="lead">Hesabınızda <b>100.000 TL</b> yatırım ve kenarda <b>20.000 TL</b> nakit var. Önümüzdeki 12 ayda piyasada sert dalgalanmalar olacak. Dört kez karar vereceksiniz: satmak, beklemek ya da eklemek. Sonunda kararlarınızı hiç dokunmayan bir yatırımcıyla karşılaştıracağız.</p>
     <div class="note">Bu bir <b>örnek eğitim senaryosudur</b>. Fiyat yolu gerçek piyasa verisi değildir; amaç, düşüş anındaki ilk tepkimizi fark etmek.</div>
     <div style="margin-top:18px"><button class="btn" id="basla">Simülasyonu Başlat</button></div>
   </div>
@@ -189,9 +189,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 // Örnek fiyat yolu (endeks, 0. ay = 100). Gerçek veri değildir.
 const P=[100,97,90,84,78,72,79,86,93,100,106,112];
 const START_INV=100000, START_CASH=20000, EKLE=10000;
-const KARAR={2:{t:'Piyasalarda sert satış',s:'Hesabınızdaki 100.000 TL bir ayda 90.000 TL\'ye indi. Haber kanalları "düşüş sürebilir" diyor.',ic:'📉'},
+const KARAR={2:{t:'Piyasalarda sert satış',s:'Hesabınızdaki 100.000 TL iki ayda 90.000 TL\'ye indi. Haber kanalları "düşüş sürebilir" diyor.',ic:'📉'},
              4:{t:'Düşüş derinleşiyor',s:'Yatırımınız yüzde 22 değer kaybetti. Sosyal medyada herkes satıyor.',ic:'😰'},
-             5:{t:'Dip gibi görünen an',s:'Kayıp yüzde 28. "Satarsam kurtulurum" düşüncesi güçleniyor.',ic:'🧯'},
+             5:{t:'Dip gibi görünen an',s:'Kayıp yüzde 28. "Satarsam kurtulurum" düşüncesi güçleniyor.',s2:'Piyasa yüzde 28 aşağıda. Nakitte olmak rahatlatıyor ama "ne zaman geri dönmeli?" sorusu başlıyor.',ic:'🧯'},
              7:{t:'Toparlanma başladı',s:'Piyasa son iki ayda yüzde 19 yükseldi. "Geç mi kaldım?" sorusu geliyor.',ic:'📈',up:1}};
 const DP=Object.keys(KARAR).map(Number);
 let st;
@@ -202,7 +202,7 @@ function val(m){return st.units*P[m]+st.cash}
 function drawChart(svg,upto,ours){
   const W=600,H=230,pl=44,pr=14,pt=14,pb=28;
   const hold=P.map(p=>START_INV*p/100+START_CASH);
-  const all=hold.concat(ours||[]);const mx=Math.max(...all)*1.04,mn=Math.min(...all)*0.94;
+  const all=hold.concat(ours||[]);const mx=ours?Math.max(...all)*1.04:135000,mn=ours?Math.min(...all)*0.94:85000;
   const x=i=>pl+(W-pl-pr)*i/11, y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
   let g='';
   for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3;g+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" stroke="#E3E8EE"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" font-weight="700" fill="#697386">${Math.round(v/1000)}b</text>`}
@@ -217,7 +217,7 @@ function drawChart(svg,upto,ours){
     g+=`<path d="${path(cur,upto)} L${x(upto)} ${H-pb} L${pl} ${H-pb}Z" fill="rgba(245,71,107,.10)"/>`;
     g+=`<path d="${path(cur,upto)}" fill="none" stroke="${P[upto]<100?'#F5476B':'#15BE53'}" stroke-width="3.5"/>`;
     g+=`<circle cx="${x(upto)}" cy="${y(cur[upto])}" r="7" fill="#fff" stroke="${P[upto]<100?'#F5476B':'#15BE53'}" stroke-width="4"/>`;
-    g+=`<text x="${x(upto)}" y="${y(cur[upto])-14}" text-anchor="middle" font-size="13" font-weight="800" fill="#0A2540">%${P[upto]-100>=0?'+':''}${P[upto]-100}</text>`;
+    g+=`<text x="${x(upto)}" y="${y(cur[upto])-14}" text-anchor="middle" font-size="13" font-weight="800" fill="#0A2540">${P[upto]-100>=0?'+%'+(P[upto]-100):'−%'+(100-P[upto])}</text>`;
   }
   svg.innerHTML=g;
 }
@@ -227,7 +227,7 @@ function show(){
   drawChart($('chart'),m);
   $('vInv').textContent=tl(st.units*P[m]);$('vCash').textContent=tl(st.cash);$('vTot').textContent=tl(val(m));
   const k=KARAR[m];$('news').className='news'+(k.up?' up':'');
-  $('news').innerHTML=`<div class="ic">${k.ic}</div><div><b>${k.t}</b><span>${k.s}</span></div>`;
+  $('news').innerHTML=`<div class="ic">${k.ic}</div><div><b>${k.t}</b><span>${st.units<0.0001&&k.s2?k.s2:k.s}</span></div>`;
   let ch;
   if(st.units>0.0001){
     ch=[['sat','💸','Hepsini sat','Yatırımı nakde çevir, kaybı durdur'],
@@ -248,7 +248,7 @@ function act(a){
   else if(a==='gir'){st.units+=st.cash/p;st.cash=0;st.reent++;st.buyP.push(p);t='Tüm nakitle yeniden girdiniz';}
   else if(a==='yari'){const h=st.cash/2;st.units+=h/p;st.cash-=h;st.reent++;st.buyP.push(p);t='Nakdin yarısıyla girdiniz';}
   else t='Beklediniz';
-  st.log.push(`${m}. ay (%${p-100}): ${t}`);
+  st.log.push(`${m}. ay (${p>=100?'+%'+(p-100):'−%'+(100-p)}): ${t}`);
   const next=DP.find(d=>d>m);
   for(let i=m+1;i<=(next??11);i++)st.hist[i]=val(i);
   st.hist[m]=st.hist[m]??val(m);
