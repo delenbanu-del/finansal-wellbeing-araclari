@@ -133,7 +133,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <div class="field"><label for="getiri">Yıllık getiri varsayımı</label><div class="unit"><input class="inp" id="getiri" type="number" value="12.7" min="0" max="80" step="0.1" inputmode="decimal"><span>%</span></div><div class="hint">Derste örnek: aylık %1, yani yıllık yaklaşık %12,7. Tahmindir, garanti değildir.</div></div>
   </div>
 
-  <div class="sec"><span class="n">1</span>Bu yılın devlet katkısı</div>
+  <div class="sec"><span class="n">1</span>2027 yılının devlet katkısı</div>
   <div class="tiles">
     <div class="tile" style="--c:#635BFF"><div class="t">Yıllık katkınız</div><div class="v" id="tKatki">—</div></div>
     <div class="tile" style="--c:#15BE53"><div class="t">Devlet katkısı</div><div class="v" id="tDk">—</div><div class="s">katkı payının %20'si</div></div>
@@ -157,15 +157,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   </div>
   <table class="t" id="tablo"></table>
   <div class="note" id="gec"></div>
-  <p class="disc">Hesap; devlet katkısı oranı %20, yıllık azami devlet katkısı 79.272 TL (2026) ve hak ediş kuralları (3 yıl öncesi %0, 3–6 yıl %15, 6–10 yıl %35, 10 yıl ve üzeri %60, 56 yaş ve 10 yıl ile %100) üzerinden yapılır. Getiri sabit varsayılmış, katkılar ay başında eklenmiştir. Fon kesintileri ve enflasyon hesaba katılmamıştır; stopaj (10 yıldan önce %15, 10 yıl ve sonrası %10, emeklilikte %5) yalnızca getiriye uygulanmıştır. Kaynak: EGM, BES Devlet Katkısı Yönetmeliği. Yatırım tavsiyesi değildir.</p>
+  <p class="disc">Hesap; devlet katkısı oranı %20, yıllık azami devlet katkısı 103.118 TL (2027) ve hak ediş kuralları (3 yıl öncesi %0, 3–6 yıl %15, 6–10 yıl %35, 10 yıl ve üzeri %60, 56 yaş ve 10 yıl ile %100) üzerinden yapılır. Getiri sabit varsayılmış, katkılar ay başında eklenmiştir. Fon kesintileri ve enflasyon hesaba katılmamıştır; stopaj (10 yıldan önce %15, 10 yıl ve sonrası %10, emeklilikte %5) yalnızca getiriye uygulanmıştır. Kaynak: EGM, BES Devlet Katkısı Yönetmeliği. Yatırım tavsiyesi değildir.</p>
 </div></main>
 
 <footer class="kie-foot"><b>Banu Delen</b> · Kendini İnşa Etmek: Para ve Beden<br>Eğitim ve farkındalık amaçlıdır. Yatırım tavsiyesi değildir.</footer>
 <script>
 
 // Parametreler (yasal değişiklikte buradan güncelleyin)
-const DK_ORAN=0.20, DK_AZAMI_YILLIK=79272, EMEKLI_YAS=56, EMEKLI_YIL=10;
-const KATKI_AZAMI_YILLIK=DK_AZAMI_YILLIK/DK_ORAN; // 396.360
+const DK_ORAN=0.20, DK_AZAMI_YILLIK=103118, EMEKLI_YAS=56, EMEKLI_YIL=10;
+const KATKI_AZAMI_YILLIK=515592; // 2027: 12 x 42.966 TL brüt asgari ücret; yüzde 20si 103.118 TL
 function hakedis(yil,yas){if(yil>=EMEKLI_YIL&&yas>=EMEKLI_YAS)return 1;if(yil>=10)return .60;if(yil>=6)return .35;if(yil>=3)return .15;return 0}
 function stopaj(yil,yas){if(yil>=EMEKLI_YIL&&yas>=EMEKLI_YAS)return .05;if(yil>=10)return .10;return .15}
 const $=id=>document.getElementById(id);
